@@ -80,15 +80,7 @@ const TIERS = [
   },
 ];
 
-const PARTNERS = [
-  "100x Engineers",
-  "Antler India",
-  "Y Combinator",
-  "Techstars",
-  "T-Hub",
-  "NASSCOM 10K",
-  "Startup India",
-];
+const PARTNERS: string[] = [];
 
 export default function StartupsPage() {
   const [formData, setFormData] = useState({
@@ -118,8 +110,8 @@ export default function StartupsPage() {
             Build the Future of AI in India
           </h1>
           <p className="mt-4 text-lg text-gray-400">
-            Up to ₹5,00,000 in GPU credits for Indian AI startups.
-            Build, train, and deploy on enterprise GPUs — free.
+            We&apos;re planning up to ₹5,00,000 in GPU credits for Indian AI startups.
+            Register your interest — program launching soon.
           </p>
           <div className="mt-8">
             <a

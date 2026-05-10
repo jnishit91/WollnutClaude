@@ -26,12 +26,7 @@ import {
   HardDrive,
   Rocket,
   MonitorSmartphone,
-  Star,
-  Quote,
-  Users,
-  Activity,
   Timer,
-  Globe,
 } from "lucide-react";
 
 /* ─── Data ──────────────────────────────────────────────── */
@@ -44,10 +39,10 @@ const TYPING_USE_CASES = [
 ];
 
 const STATS = [
-  { label: "Developers", value: 10000, suffix: "+", icon: Users },
-  { label: "GPU Hours", value: 1000000, suffix: "+", prefix: "", icon: Activity },
-  { label: "Uptime", value: 99.9, suffix: "%", icon: Globe, decimals: 1 },
-  { label: "Deploy Time", value: 60, suffix: "s", prefix: "<", icon: Timer },
+  { label: "GPU Models", value: 3, suffix: "", icon: Cpu },
+  { label: "Deploy Target", value: 60, suffix: "s", prefix: "<", icon: Timer },
+  { label: "Billing", value: 1, suffix: " min", icon: Clock },
+  { label: "Contracts Required", value: 0, suffix: "", icon: Shield },
 ];
 
 const TERMINAL_LINES = [
@@ -184,55 +179,25 @@ const GPU_TIERS = [
   },
 ];
 
-const TESTIMONIALS = [
+const WHY_WOLLNUT = [
   {
-    quote: "We switched from AWS and cut our GPU costs by 60%. The per-minute billing alone has saved us thousands each month.",
-    name: "Priya S.",
-    role: "ML Engineer",
-    company: "Series B Startup",
+    title: "No Hourly Lock-in",
+    description: "Per-minute billing means you pay only for the seconds you actually use. Spin up, experiment, tear down — no wasted spend.",
   },
   {
-    quote: "The per-minute billing is a game-changer for experimentation. We can spin up an H100, run a quick test, and tear it down without worrying about hourly overages.",
-    name: "Arjun K.",
-    role: "AI Researcher",
-    company: "IIT Delhi",
+    title: "No Procurement Hassle",
+    description: "Skip the sales calls, contracts, and week-long onboarding. Sign up, add credits, and deploy.",
   },
   {
-    quote: "Deploy to production in under a minute. Nothing else comes close. Our team went from waiting days for GPU access to deploying in seconds.",
-    name: "Sarah L.",
-    role: "CTO",
-    company: "AI Infrastructure Co.",
+    title: "India-First Infrastructure",
+    description: "Data stays in India. INR billing with GST invoicing. Built for Indian enterprises, researchers, and startups.",
   },
   {
-    quote: "Finally a GPU cloud that doesn't require enterprise contracts. Perfect for our research lab where grant budgets are unpredictable.",
-    name: "Rahul M.",
-    role: "Data Scientist",
-    company: "IISC Bangalore",
-  },
-  {
-    quote: "The API is clean and the templates save us hours of setup. We integrated Wollnut Labs into our CI/CD pipeline in a single afternoon.",
-    name: "Mike T.",
-    role: "DevOps Lead",
-    company: "MLOps Platform",
-  },
-  {
-    quote: "Best H100 pricing we've found. The team uses it daily for fine-tuning and inference workloads. Support has been incredibly responsive.",
-    name: "Anika P.",
-    role: "Research Lead",
-    company: "NLP Startup",
+    title: "Latest NVIDIA Hardware",
+    description: "Access H100, H200, and B200 GPUs — the same silicon powering frontier AI labs worldwide.",
   },
 ];
 
-const TRUSTED_BY = [
-  "IIT Delhi",
-  "IIT Bombay",
-  "IISC Bangalore",
-  "Zoho",
-  "Flipkart",
-  "Razorpay",
-  "Postman",
-  "Freshworks",
-];
 
 /* ─── Animated Counter Component ────────────────────────── */
 
@@ -418,9 +383,9 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
             >
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/5 px-4 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-green animate-pulse" />
+                <Rocket className="h-3.5 w-3.5 text-brand-400" />
                 <span className="text-xs font-medium text-brand-400">
-                  All systems operational
+                  Launching Soon — Join the Waitlist
                 </span>
                 <ChevronRight className="h-3 w-3 text-brand-400" />
               </div>
@@ -442,7 +407,7 @@ export default function HomePage() {
                   href="/auth/signup"
                   className="group flex items-center gap-2 rounded-lg bg-brand-600 px-8 py-3.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-brand-700 hover:shadow-glow-lg hover:scale-[1.02]"
                 >
-                  Start Free — $5 Credit
+                  Join the Waitlist
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
@@ -454,37 +419,18 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Trust bar */}
+              {/* Early access note */}
               <motion.div
-                className="mt-12 flex flex-col items-center gap-3"
+                className="mt-12 flex flex-col items-center gap-2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6, duration: 0.8 }}
               >
-                <div className="flex -space-x-2">
-                  {[...Array(5)].map((_, i) => (
-                    <div
-                      key={i}
-                      className="h-8 w-8 rounded-full border-2 border-surface-950 bg-gradient-to-br from-brand-400/60 to-brand-600/60 flex items-center justify-center text-[10px] font-bold text-white"
-                    >
-                      {String.fromCharCode(65 + i)}
-                    </div>
-                  ))}
-                </div>
-                <div className="flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="h-3.5 w-3.5 fill-accent-amber text-accent-amber"
-                    />
-                  ))}
-                </div>
                 <p className="text-sm text-surface-400">
-                  Trusted by{" "}
-                  <span className="font-semibold text-surface-300">
-                    10,000+
-                  </span>{" "}
-                  AI developers
+                  Currently in private beta.{" "}
+                  <Link href="/auth/signup" className="font-semibold text-brand-400 hover:text-brand-300">
+                    Request early access →
+                  </Link>
                 </p>
               </motion.div>
             </motion.div>
@@ -550,7 +496,7 @@ export default function HomePage() {
                     "Full REST API with OpenAPI spec",
                     "Pre-configured ML templates",
                     "SSH, JupyterLab, and API access",
-                    "Auto-scaling and spot instances",
+                    "Per-minute billing granularity",
                   ].map((item) => (
                     <li
                       key={item}
@@ -801,7 +747,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Testimonials ──────────────────────────── */}
+        {/* ── Why Wollnut ──────────────────────────── */}
         <section className="border-t border-surface-800/50 bg-surface-900/20 py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -811,85 +757,36 @@ export default function HomePage() {
               viewport={{ once: true }}
             >
               <h2 className="text-3xl font-bold text-white sm:text-4xl">
-                Loved by AI teams worldwide
+                Why Wollnut Labs?
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-surface-400">
-                See why thousands of developers and researchers choose Wollnut
-                Labs for their GPU infrastructure.
+                We&apos;re building the GPU cloud we wished existed — simple, fair,
+                and designed for India&apos;s AI ecosystem.
               </p>
             </motion.div>
 
-            <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {TESTIMONIALS.map((t, i) => (
+            <div className="mt-16 grid gap-6 sm:grid-cols-2">
+              {WHY_WOLLNUT.map((item, i) => (
                 <motion.div
-                  key={t.name}
-                  className="relative rounded-xl border border-surface-800 bg-surface-900 p-6 transition-all duration-300 hover:border-surface-700 hover:shadow-lg hover:shadow-brand-600/5"
+                  key={item.title}
+                  className="relative rounded-xl border border-surface-800 bg-surface-900 p-8 transition-all duration-300 hover:border-surface-700 hover:shadow-lg hover:shadow-brand-600/5"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
                 >
-                  <Quote className="mb-4 h-6 w-6 text-brand-600/40" />
-
-                  <p className="text-sm leading-relaxed text-surface-300">
-                    &ldquo;{t.quote}&rdquo;
+                  <h3 className="text-lg font-semibold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-surface-400">
+                    {item.description}
                   </p>
-
-                  <div className="mt-6 flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-400/40 to-brand-600/40 text-xs font-bold text-white">
-                      {t.name
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")}
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-white">
-                        {t.name}
-                      </div>
-                      <div className="text-xs text-surface-500">
-                        {t.role}, {t.company}
-                      </div>
-                    </div>
-                  </div>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── Trusted By / Partner Logos ─────────────── */}
-        <section className="border-t border-surface-800/50 py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <motion.p
-              className="mb-10 text-center text-sm font-medium uppercase tracking-wider text-surface-500"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-            >
-              Trusted by teams at leading organizations
-            </motion.p>
-
-            {/* Scrolling marquee */}
-            <div className="relative overflow-hidden">
-              {/* Fade edges */}
-              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-surface-950 to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-surface-950 to-transparent" />
-
-              <div className="flex animate-marquee gap-12 whitespace-nowrap">
-                {[...TRUSTED_BY, ...TRUSTED_BY].map((name, i) => (
-                  <div
-                    key={`${name}-${i}`}
-                    className="flex shrink-0 items-center gap-2 px-4 py-3"
-                  >
-                    <span className="text-lg font-bold bg-gradient-to-r from-surface-400 to-surface-500 bg-clip-text text-transparent transition-all hover:from-brand-400 hover:to-brand-600">
-                      {name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* ── CTA Section ───────────────────────────── */}
         <section className="relative overflow-hidden border-t border-surface-800/50 py-24">
@@ -913,15 +810,15 @@ export default function HomePage() {
               </div>
 
               <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-                Ready to{" "}
+                Be the first to{" "}
                 <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent">
-                  supercharge
+                  experience
                 </span>{" "}
-                your AI?
+                Wollnut
               </h2>
               <p className="mx-auto mt-6 max-w-xl text-lg text-surface-400 leading-relaxed">
-                Sign up for free and get $5 in GPU credits. No credit card
-                required to create an account. Start training in under a minute.
+                We&apos;re launching soon. Join the waitlist to get early access
+                and free GPU credits when we go live.
               </p>
 
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -929,20 +826,19 @@ export default function HomePage() {
                   href="/auth/signup"
                   className="group flex items-center gap-2 rounded-lg bg-brand-600 px-10 py-4 text-base font-semibold text-white shadow-glow transition-all hover:bg-brand-700 hover:shadow-glow-lg hover:scale-[1.02]"
                 >
-                  Get Started Free
+                  Join the Waitlist
                   <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href="/contact"
                   className="rounded-lg border border-surface-700 px-10 py-4 text-base font-medium text-surface-300 transition-all hover:border-surface-600 hover:text-white hover:bg-surface-800/50"
                 >
-                  Contact Sales
+                  Contact Us
                 </Link>
               </div>
 
               <p className="mt-6 text-xs text-surface-500">
-                No credit card required. Free $5 credit on signup. Cancel
-                anytime.
+                No commitment required. We&apos;ll notify you when we launch.
               </p>
             </motion.div>
           </div>
@@ -951,23 +847,6 @@ export default function HomePage() {
 
       <Footer />
 
-      {/* Marquee animation keyframes */}
-      <style jsx global>{`
-        @keyframes marquee {
-          0% {
-            transform: translateX(0%);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-        .animate-marquee {
-          animation: marquee 30s linear infinite;
-        }
-        .animate-marquee:hover {
-          animation-play-state: paused;
-        }
-      `}</style>
     </div>
   );
 }

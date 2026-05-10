@@ -6,8 +6,8 @@ export default function CompareE2EPage() {
   return (
     <ComparisonPage
       competitorName="E2E Networks"
-      competitorDescription="E2E Networks is India's largest GPU cloud provider with 3,000+ GPUs. Wollnut differentiates with developer tools, CLI, model endpoints, and GIFT City IFSC advantages."
-      tagline="Same GPUs, better developer experience — plus GIFT City benefits."
+      competitorDescription="E2E Networks is one of India's largest GPU cloud providers. Here's how Wollnut Labs plans to differentiate with developer tools, simple billing, and a modern platform experience."
+      tagline="We're building a better developer experience for GPU cloud — launching soon."
       features={[
         {
           category: "Pricing & Billing",

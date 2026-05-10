@@ -118,23 +118,23 @@ const BFSI_FEATURES = [
 const INFRA_STATS = [
   {
     label: "Data Center",
-    value: "Yotta G1",
-    detail: "Tier IV certified facility",
+    value: "Tier III+",
+    detail: "Co-located at a certified facility (planned)",
   },
   {
     label: "Power",
-    value: "Dual Feed",
-    detail: "Redundant power with on-site backup",
+    value: "Redundant",
+    detail: "Dual feed with backup (planned)",
   },
   {
-    label: "Uptime SLA",
-    value: "99.99%",
-    detail: "Enterprise-grade availability",
+    label: "Uptime Target",
+    value: "99.9%+",
+    detail: "Enterprise-grade availability (target)",
   },
   {
     label: "Security",
     value: "24/7",
-    detail: "Biometric access, CCTV, mantraps",
+    detail: "Physical security with biometric access (planned)",
   },
 ];
 
@@ -152,13 +152,13 @@ export default function GiftCityPage() {
             <Landmark className="h-3 w-3" /> GIFT City IFSC
           </div>
           <h1 className="text-5xl font-bold tracking-tight">
-            India&apos;s Only GPU Cloud in GIFT City
+            GPU Cloud for GIFT City
           </h1>
           <p className="mt-4 text-lg text-gray-400">
-            Wollnut is the first GPU cloud infrastructure provider operating
-            from GIFT City IFSC. Get 0% GST, tax holidays, and full data
-            sovereignty — purpose-built for regulated and cross-border AI
-            workloads.
+            Wollnut Labs is planning to bring GPU cloud infrastructure to
+            GIFT City IFSC — offering 0% GST, tax holidays, and full data
+            sovereignty for regulated and cross-border AI workloads.
+            Coming soon.
           </p>
           <div className="mt-8">
             <Link

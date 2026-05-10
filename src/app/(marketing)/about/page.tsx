@@ -67,10 +67,10 @@ export default function AboutPage() {
               experimentation.
             </p>
             <p>
-              We partnered with E2E Networks to provide direct access to NVIDIA&apos;s
+              We&apos;re building a platform that provides direct access to NVIDIA&apos;s
               latest datacenter GPUs — H100, H200, and B200 — through a modern
-              platform with per-minute billing, pre-configured templates, and a
-              full REST API.
+              interface with per-minute billing, pre-configured templates, and a
+              full REST API. Launching soon.
             </p>
             <p>
               Whether you&apos;re fine-tuning a 7B model for a weekend project or
