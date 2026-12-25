@@ -35,7 +35,7 @@ export default function PlaygroundPage() {
     {
       role: "assistant",
       content:
-        "Hello! I'm running on Wollnut H100 GPUs in GIFT City, India. Ask me anything.",
+        "Hello! This is a demo with sample responses. Ask me anything.",
     },
   ]);
   const [responseIndex, setResponseIndex] = useState(0);
@@ -221,7 +221,7 @@ export default function PlaygroundPage() {
           <div className="flex items-center justify-center gap-2">
             <Zap className="h-4 w-4 text-indigo-400" />
             <span className="text-sm text-gray-400">
-              Running on Wollnut H100 GPUs in GIFT City, India
+              Demo — sample responses, not a live GPU
             </span>
           </div>
           <p className="text-xs text-gray-500">

@@ -246,7 +246,7 @@ export default function StoragePage() {
           </div>
           <h2 className="mt-4 text-2xl font-bold">Data Sovereignty by Default</h2>
           <p className="mt-3 text-gray-400">
-            All storage resides in GIFT City, Gandhinagar — India&apos;s premier financial hub.
+            Storage is provisioned in India through our infrastructure partner.
             DPDP Act compliant. Your data never leaves India.
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">

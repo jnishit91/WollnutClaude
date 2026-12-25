@@ -135,7 +135,6 @@ export const footerNav = {
   company: [
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },
-    { title: "GIFT City", href: "/gift-city" },
     { title: "Compare", href: "/compare/aws" },
     { title: "Terms of Service", href: "/terms" },
     { title: "Privacy Policy", href: "/privacy" },
@@ -166,7 +165,6 @@ export const ROUTES = {
   TEAMS: "/teams",
   STARTUPS: "/startups",
   CLI: "/cli",
-  GIFT_CITY: "/gift-city",
   PLAYGROUND: "/playground",
   COMPARE_AWS: "/compare/aws",
   COMPARE_E2E: "/compare/e2e",
