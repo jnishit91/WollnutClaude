@@ -13,9 +13,8 @@ export default function CompareE2EPage() {
           category: "Pricing & Billing",
           features: [
             { name: "Per-minute billing", wollnut: true, competitor: false },
-            { name: "Starting price (H100)", wollnut: "₹225/hr", competitor: "₹280/hr" },
+            { name: "H100 price (ex-GST)", wollnut: "₹225/hr Saver · ₹299 Pro", competitor: "₹379/hr" },
             { name: "Free credits on signup", wollnut: "₹500 free", competitor: false },
-            { name: "Startup credits program", wollnut: "Up to ₹5L", competitor: false },
           ],
         },
         {
@@ -51,8 +50,6 @@ export default function CompareE2EPage() {
         {
           category: "Compliance & Location",
           features: [
-            { name: "GIFT City IFSC", wollnut: true, competitor: false },
-            { name: "0% GST (IFSC)", wollnut: true, competitor: false },
             { name: "DPDP Act compliance", wollnut: true, competitor: true },
             { name: "Data center tier", wollnut: "Tier IV (Yotta G1)", competitor: "Tier III+" },
           ],
@@ -60,18 +57,16 @@ export default function CompareE2EPage() {
       ]}
       pricingExample={{
         workload: "Fine-tuning Llama 3.1 70B — 8x H100 for 10 hours",
-        wollnutCost: "₹18,000",
-        competitorCost: "₹22,400",
-        savings: "₹4,400 (20%) + 0% GST",
+        wollnutCost: "₹23,920",
+        competitorCost: "₹30,320",
+        savings: "₹6,400 (21%), ex-GST — competitor list checked Dec 2026",
       }}
       advantages={[
         "CLI for scriptable GPU management",
         "One-click model serving endpoints",
         "Team management with RBAC",
-        "GIFT City IFSC — 0% GST",
         "Per-minute billing",
         "LLM Playground for testing models",
-        "Startup credits program (up to ₹5L)",
         "50GB free persistent storage",
       ]}
     />

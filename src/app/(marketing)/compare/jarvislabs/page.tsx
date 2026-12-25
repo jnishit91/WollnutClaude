@@ -6,15 +6,14 @@ export default function CompareJarvisLabsPage() {
   return (
     <ComparisonPage
       competitorName="JarvisLabs"
-      competitorDescription="JarvisLabs is a developer-loved Indian GPU cloud known for simplicity and per-minute billing. Wollnut matches this simplicity while adding enterprise features, multi-GPU clusters, and GIFT City advantages."
-      tagline="Developer-friendly like Jarvis — with enterprise scale and GIFT City IFSC."
+      competitorDescription="JarvisLabs is a developer-loved Indian GPU cloud known for simplicity and per-minute billing. Wollnut matches this simplicity while adding enterprise features, multi-GPU clusters, and rupee billing."
+      tagline="Developer-friendly like Jarvis — with enterprise scale."
       features={[
         {
           category: "Pricing & Billing",
           features: [
             { name: "Per-minute billing", wollnut: true, competitor: true },
             { name: "Free credits on signup", wollnut: "₹500 free", competitor: "Limited" },
-            { name: "Startup credits program", wollnut: "Up to ₹5L", competitor: false },
             { name: "INR billing", wollnut: true, competitor: true },
           ],
         },
@@ -53,8 +52,6 @@ export default function CompareJarvisLabsPage() {
         {
           category: "Compliance",
           features: [
-            { name: "GIFT City IFSC", wollnut: true, competitor: false },
-            { name: "0% GST (IFSC)", wollnut: true, competitor: false },
             { name: "Tier IV data center", wollnut: true, competitor: false },
             { name: "DPDP Act compliance", wollnut: true, competitor: true },
           ],
@@ -72,9 +69,7 @@ export default function CompareJarvisLabsPage() {
         "InfiniBand for distributed training",
         "CLI for scriptable workflows",
         "Team management & RBAC",
-        "GIFT City IFSC — 0% GST",
         "OpenAI-compatible model endpoints",
-        "Startup credits up to ₹5L",
       ]}
     />
   );

@@ -19,8 +19,8 @@ export function Footer() {
               />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-surface-400">
-              Enterprise GPU cloud for AI/ML workloads. Deploy H100, H200, and
-              B200 GPUs on-demand with per-minute billing.
+              GPU cloud for small Indian AI teams. Per-minute billing in rupees.
+              Wollnut Labs resells GPU capacity provisioned through infrastructure partners.
             </p>
           </div>
 
@@ -76,7 +76,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-surface-800 pt-8 sm:flex-row">
+        {/* TODO (Nishit, before launch): replace with real legal entity name,
+            registered address, GSTIN, working support email and WhatsApp.
+            Do not deploy these placeholders. */}
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-surface-800 pt-8 sm:flex-row">
           <p className="text-xs text-surface-500">
             &copy; {new Date().getFullYear()} Wollnut Labs. All rights reserved.
           </p>
@@ -92,6 +95,12 @@ export function Footer() {
               className="text-xs text-surface-500 hover:text-white"
             >
               Privacy
+            </Link>
+            <Link
+              href="/refunds"
+              className="text-xs text-surface-500 hover:text-white"
+            >
+              Refunds
             </Link>
             <Link
               href="/status"

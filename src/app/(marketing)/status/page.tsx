@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clock, Rocket } from "lucide-react";
+import { Rocket } from "lucide-react";
 
 const SERVICES = [
   { name: "Web Dashboard" },
@@ -65,19 +65,10 @@ export default function StatusPage() {
         <div className="mt-10 rounded-xl border border-brand-500/20 bg-brand-500/5 p-6 text-center">
           <p className="text-sm text-surface-300">
             Wollnut Labs is currently in development. This status page will show
-            real-time system health once we launch.
+            real-time system health once we launch. Support promise at launch: email/WhatsApp reply within 2 working hours, Monday–Saturday.
           </p>
         </div>
 
-        {/* Last updated */}
-        <div className="mt-10 flex items-center gap-2 text-xs text-surface-500">
-          <Clock className="h-3.5 w-3.5" />
-          Page updated: {new Date().toLocaleString("en-US", {
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          })}
-        </div>
       </div>
     </div>
   );

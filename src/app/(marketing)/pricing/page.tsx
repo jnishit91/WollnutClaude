@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Check, Zap, Bell, Calculator } from "lucide-react";
 import { usePlans, type GPUPlanData } from "@/lib/hooks/use-plans";
 import { Spinner } from "@/components/shared/Spinner";
+import { GPU_PRICING, RESERVED_FACTOR } from "@/lib/constants/pricing";
 
 const GPU_GEN: Record<string, string> = {
   B200: "NVIDIA Blackwell",
@@ -84,14 +85,6 @@ export default function PricingPage() {
   const [unit, setUnit] = useState<"hour" | "minute">("hour");
   const all = plans ?? [];
 
-  // ── Live Availability mock data ──
-  const [availability] = useState([
-    { gpu: "H100 SXM 80GB", available: 14, total: 20, price: 225 },
-    { gpu: "H200 SXM 141GB", available: 8, total: 20, price: 350 },
-    { gpu: "A100 SXM 80GB", available: 22, total: 30, price: 140 },
-    { gpu: "L4 24GB", available: 32, total: 40, price: 55 },
-    { gpu: "B200 SXM", available: 0, total: 10, price: 500 },
-  ]);
 
   // ── Cost Calculator state ──
   const [calcGpu, setCalcGpu] = useState("H100");
@@ -101,20 +94,17 @@ export default function PricingPage() {
   const [reserved, setReserved] = useState(false);
   const [currency, setCurrency] = useState<"INR" | "USD">("INR");
 
-  const gpuPrices: Record<string, { wollnut: number; aws: number; e2e: number }> = {
-    H100: { wollnut: 225, aws: 400, e2e: 280 },
-    H200: { wollnut: 350, aws: 550, e2e: 420 },
-    B200: { wollnut: 500, aws: 750, e2e: 600 },
-    L4: { wollnut: 55, aws: 95, e2e: 70 },
+  // Wollnut Pro vs E2E public list, ex-GST, checked December 2026.
+  const gpuPrices: Record<string, { wollnut: number; e2e: number }> = {
+    H100: { wollnut: 299, e2e: 379 },
   };
 
-  const calcPrices = (gpuPrices[calcGpu] ?? gpuPrices.H100) as { wollnut: number; aws: number; e2e: number };
-  const reservedDiscount = reserved ? 0.7 : 1;
+  const calcPrices = gpuPrices[calcGpu] ?? { wollnut: 299, e2e: 379 };
+  const reservedDiscount = reserved ? RESERVED_FACTOR : 1;
   const totalHours = hoursPerDay * daysPerMonth * gpuCount;
   const wollnutCost = totalHours * calcPrices.wollnut * reservedDiscount;
-  const awsCost = totalHours * calcPrices.aws;
   const e2eCost = totalHours * calcPrices.e2e;
-  const savings = awsCost - wollnutCost;
+  const savings = e2eCost - wollnutCost;
   const usdRate = 85;
   const fmt = (v: number) =>
     currency === "INR" ? `₹${v.toLocaleString("en-IN")}` : `$${Math.round(v / usdRate).toLocaleString()}`;
@@ -167,7 +157,7 @@ export default function PricingPage() {
           </div>
         ) : (
           <div className="rounded-xl border border-white/10 bg-white/5 py-20 text-center">
-            <p className="text-gray-400">GPU plans will appear here once your E2E Networks API is connected.</p>
+            <p className="text-gray-400">Plans launching soon — join the waitlist. Saver (spot, interruptible) and Pro (guaranteed) prices below are ₹/hour ex-GST, billed per minute.</p>
             <Link href="/dashboard" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500">
               Go to Dashboard <ArrowRight className="h-4 w-4" />
             </Link>
@@ -175,62 +165,35 @@ export default function PricingPage() {
         )}
       </section>
 
-      {/* Live GPU Availability */}
+      {/* Saver / Pro price ladder */}
       <section className="border-t border-white/10 py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-400">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" /> Live Availability
-            </div>
-            <h2 className="text-3xl font-bold">GPU Stock — Right Now</h2>
+            <h2 className="text-3xl font-bold">Saver &amp; Pro Pricing</h2>
             <p className="mt-3 text-sm text-gray-400">
-              Real-time availability across our fleet. Auto-refreshes every 30 seconds.
+              ₹ per GPU-hour, exclusive of GST, billed per minute. Saver runs on spot
+              capacity and is interruptible; Pro is guaranteed. Availability is
+              confirmed at launch / on request.
             </p>
           </div>
-          <div className="mt-8 space-y-3">
-            {availability.map((gpu) => {
-              const pct = (gpu.available / gpu.total) * 100;
-              const status = gpu.available === 0 ? "red" : gpu.available < 5 ? "yellow" : "green";
-              const statusColor = { green: "bg-green-500", yellow: "bg-yellow-500", red: "bg-red-500" }[status];
-              const barColor = { green: "bg-green-500/60", yellow: "bg-yellow-500/60", red: "bg-red-500/60" }[status];
-              return (
-                <div key={gpu.gpu} className="flex items-center gap-4 rounded-lg border border-white/10 bg-white/5 px-5 py-3.5">
-                  <div className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${statusColor}`} />
-                  <div className="min-w-[160px] text-sm font-medium text-white">{gpu.gpu}</div>
-                  <div className="flex-1">
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
-                      <div className={`h-full rounded-full ${barColor} transition-all`} style={{ width: `${pct}%` }} />
-                    </div>
-                  </div>
-                  <div className="min-w-[100px] text-right text-sm">
-                    {gpu.available > 0 ? (
-                      <span className="text-gray-300">{gpu.available} available</span>
-                    ) : (
-                      <span className="text-red-400">Sold out</span>
-                    )}
-                  </div>
-                  <div className="min-w-[80px] text-right text-sm font-semibold text-white">₹{gpu.price}/hr</div>
-                  <div className="min-w-[100px] text-right">
-                    {gpu.available > 0 ? (
-                      <Link
-                        href="/auth/signup"
-                        className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500"
-                      >
-                        Launch Now
-                      </Link>
-                    ) : (
-                      <button className="flex items-center gap-1 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-white">
-                        <Bell className="h-3 w-3" /> Notify Me
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+          <div className="mt-8 overflow-hidden rounded-xl border border-white/10">
+            <table className="w-full text-sm">
+              <thead><tr className="border-b border-white/10 bg-white/5">
+                <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-gray-400">GPU</th>
+                <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-gray-400">Saver ₹/hr</th>
+                <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-gray-400">Pro ₹/hr</th>
+              </tr></thead>
+              <tbody className="divide-y divide-white/5">
+                {GPU_PRICING.map((g) => (
+                  <tr key={g.gpu} className="hover:bg-white/5">
+                    <td className="px-5 py-4 font-medium text-white">{g.name} {g.vram}{g.waitlist ? " — Waitlist" : ""}</td>
+                    <td className="px-5 py-4 text-right text-gray-300">₹{g.saverPerHour}</td>
+                    <td className="px-5 py-4 text-right font-semibold text-white">₹{g.proPerHour}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <p className="mt-3 text-center text-xs text-gray-600">
-            Availability is indicative and updates in real time. GPUs are allocated on a first-come basis.
-          </p>
         </div>
       </section>
 
@@ -243,7 +206,7 @@ export default function PricingPage() {
             </div>
             <h2 className="text-3xl font-bold">Estimate Your Monthly Cost</h2>
             <p className="mt-3 text-sm text-gray-400">
-              Configure your workload and see how much you save vs AWS and E2E Networks.
+              Configure your workload and see how much you save vs E2E Networks list prices (ex-GST, checked December 2026).
             </p>
           </div>
           <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-6">
@@ -304,7 +267,7 @@ export default function PricingPage() {
                     onChange={(e) => setReserved(e.target.checked)}
                     className="rounded border-white/20 bg-white/5 accent-indigo-600"
                   />
-                  Reserved (30% off)
+                  Reserved (~25% off Pro)
                 </label>
               </div>
               <div className="inline-flex rounded-lg border border-white/10 bg-white/5 p-0.5">
@@ -317,15 +280,10 @@ export default function PricingPage() {
               </div>
             </div>
             {/* Results */}
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg border border-indigo-500/30 bg-indigo-500/5 p-4 text-center">
                 <p className="text-xs font-semibold uppercase tracking-wider text-indigo-400">Wollnut</p>
                 <p className="mt-2 text-2xl font-bold text-white">{fmt(wollnutCost)}</p>
-                <p className="text-xs text-gray-500">/month</p>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-center">
-                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">AWS</p>
-                <p className="mt-2 text-2xl font-bold text-gray-400 line-through">{fmt(awsCost)}</p>
                 <p className="text-xs text-gray-500">/month</p>
               </div>
               <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-center">
@@ -336,7 +294,7 @@ export default function PricingPage() {
             </div>
             <div className="mt-4 rounded-lg border border-green-500/30 bg-green-500/5 px-4 py-3 text-center">
               <span className="text-sm font-semibold text-green-400">
-                You save {fmt(savings)}/month with Wollnut vs AWS
+                You save {fmt(savings)}/month with Wollnut Pro vs E2E list
               </span>
             </div>
             <div className="mt-4 text-center">
@@ -356,7 +314,7 @@ export default function PricingPage() {
         <div className="mx-auto max-w-4xl px-4 text-center">
           <h2 className="text-2xl font-bold">Everything included. No add-ons.</h2>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {["SSH & full root access", "Pre-built ML templates", "Persistent volume storage", "REST API access", "Real-time monitoring", "Per-minute billing", "Up to 8 GPUs per instance", "InfiniBand on select nodes", "$5 free credits on signup"].map((f) => (
+            {["SSH & full root access", "Pre-built ML templates", "Persistent volume storage", "REST API access", "Real-time monitoring", "Per-minute billing", "Up to 8 GPUs per instance", "InfiniBand on select nodes", "Saver spot tier from ₹59/hr (L4)"].map((f) => (
               <div key={f} className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-left">
                 <Check className="h-4 w-4 flex-shrink-0 text-green-400" />
                 <span className="text-sm text-gray-300">{f}</span>
@@ -369,8 +327,8 @@ export default function PricingPage() {
       {/* CTA */}
       <section className="border-t border-white/10 py-16 text-center">
         <div className="mx-auto max-w-lg px-4">
-          <h2 className="text-2xl font-bold">Start with $5 free credits</h2>
-          <p className="mt-3 text-gray-400">No credit card required. New accounts get $5 automatically.</p>
+          <h2 className="text-2xl font-bold">H100 from ₹225/hr Saver · ₹299 Pro</h2>
+          <p className="mt-3 text-gray-400">₹/hour ex-GST, per-minute billing. Saver is interruptible spot capacity; Pro is guaranteed.</p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link href="/auth/signup" className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-500">
               Get Started Free <ArrowRight className="h-4 w-4" />

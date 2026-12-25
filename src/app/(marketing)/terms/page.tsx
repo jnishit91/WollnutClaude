@@ -11,7 +11,7 @@ const sections = [
   {
     title: "2. Description of Service",
     content:
-      "Wollnut Labs provides on-demand access to GPU cloud computing resources through a web dashboard and REST API. We act as a reseller of compute resources provisioned through our infrastructure partner, E2E Networks.",
+      "Wollnut Labs provides on-demand access to GPU cloud computing resources through a web dashboard and REST API. We act as a reseller of compute resources provisioned through our infrastructure partners. Saver instances run on spot capacity and are interruptible; Pro instances are guaranteed.",
   },
   {
     title: "3. Account Registration",
@@ -21,7 +21,7 @@ const sections = [
   {
     title: "4. Billing and Payment",
     content:
-      "The Service uses a credit-based billing system. You purchase credits via Razorpay and usage is deducted per-minute from your balance. Prices are displayed at the time of instance creation. Credits are non-refundable except as required by law. If your credit balance reaches zero, running instances will be automatically stopped.",
+      "The Service uses a credit-based billing system. You purchase credits via Razorpay and usage is deducted per-minute from your balance. Prices are displayed at the time of instance creation. Unused prepaid credits are refundable pro-rata within 30 days of first purchase; see our Refund Policy. If your credit balance reaches zero, running instances will be automatically stopped.",
   },
   {
     title: "5. Acceptable Use",
@@ -36,7 +36,7 @@ const sections = [
   {
     title: "7. Service Availability",
     content:
-      'The Service is provided "as is" without warranty of any kind. While we strive for high availability, we do not guarantee uninterrupted access. GPU availability depends on our infrastructure partner and may vary. We are not liable for losses resulting from service downtime.',
+      "GPU availability depends on our infrastructure partners and may vary, and we do not guarantee uninterrupted access. For downtime caused by Wollnut Labs or its partners we will issue service credits for the affected period. Saver (spot) instances may be interrupted and are labelled as such before purchase.",
   },
   {
     title: "8. Limitation of Liability",
@@ -46,7 +46,7 @@ const sections = [
   {
     title: "9. Termination",
     content:
-      "Either party may terminate this agreement at any time. Upon termination, your instances will be stopped, and data on instances may be permanently deleted after 30 days. Remaining credits are non-refundable upon voluntary termination.",
+      "Either party may terminate this agreement at any time. Upon termination, your instances will be stopped, and data on instances may be permanently deleted after 30 days. Unused prepaid credits are refundable in line with our Refund Policy.",
   },
   {
     title: "10. Changes to Terms",
@@ -74,7 +74,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="mt-4 text-surface-400">
-              Last updated: March 15, 2025
+              Last updated: 25 December 2026
             </p>
           </motion.div>
         </div>

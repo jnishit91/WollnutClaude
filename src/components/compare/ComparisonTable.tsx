@@ -103,7 +103,7 @@ export function ComparisonPage({
           </table>
         </div>
         <p className="mt-3 text-center text-xs text-gray-600">
-          Comparison based on publicly available information. Last updated March 2026.
+          Competitor prices checked December 2026, ex-GST, from public list prices.
         </p>
       </section>
 

@@ -24,7 +24,6 @@ export default function CompareYottaPage() {
           features: [
             { name: "Per-minute billing", wollnut: true, competitor: false },
             { name: "Transparent public pricing", wollnut: true, competitor: "Contact sales" },
-            { name: "Startup credits program", wollnut: "Up to ₹5L", competitor: false },
             { name: "Pay-as-you-go", wollnut: true, competitor: "Contracts" },
           ],
         },
@@ -52,8 +51,6 @@ export default function CompareYottaPage() {
           category: "Infrastructure",
           features: [
             { name: "Data center", wollnut: "Yotta G1 (same)", competitor: "Yotta G1" },
-            { name: "GIFT City IFSC", wollnut: true, competitor: "Yotta is in G1, not IFSC" },
-            { name: "0% GST (IFSC)", wollnut: true, competitor: false },
             { name: "InfiniBand", wollnut: true, competitor: true },
           ],
         },
@@ -69,9 +66,7 @@ export default function CompareYottaPage() {
         "Launch GPUs in under 60 seconds",
         "Per-minute billing",
         "CLI and full REST API",
-        "GIFT City IFSC — 0% GST",
         "Individual developer friendly",
-        "Startup credits program",
         "OpenAI-compatible model endpoints",
       ]}
     />

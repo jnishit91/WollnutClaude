@@ -26,7 +26,7 @@ export default function CompareAWSPage() {
             { name: "H200 available", wollnut: true, competitor: true },
             { name: "InfiniBand networking", wollnut: true, competitor: true },
             { name: "Multi-GPU clusters (8x)", wollnut: true, competitor: true },
-            { name: "India-based GPUs", wollnut: "GIFT City", competitor: "Mumbai (limited)" },
+            { name: "India-based GPUs", wollnut: "India (partner regions)", competitor: "Mumbai (limited)" },
           ],
         },
         {
@@ -42,10 +42,8 @@ export default function CompareAWSPage() {
         {
           category: "Compliance & Location",
           features: [
-            { name: "GIFT City IFSC benefits", wollnut: true, competitor: false },
             { name: "DPDP Act compliance", wollnut: true, competitor: "Partial" },
             { name: "RBI data localization", wollnut: true, competitor: "Mumbai only" },
-            { name: "0% GST (IFSC)", wollnut: true, competitor: false },
           ],
         },
         {
@@ -66,7 +64,7 @@ export default function CompareAWSPage() {
       }}
       advantages={[
         "Up to 44% cheaper than AWS for GPU workloads",
-        "GIFT City IFSC — 0% GST on services",
+        "Per-minute billing in ₹",
         "Per-minute billing stops waste",
         "INR billing — no forex headaches",
         "Pre-built ML templates for instant start",

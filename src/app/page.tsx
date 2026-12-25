@@ -38,7 +38,7 @@ const TYPING_USE_CASES = [
   "Deploy AI apps",
 ];
 
-const STATS = [
+const STATS: { label: string; value: number; suffix: string; prefix?: string; decimals?: number; icon: typeof Cpu }[] = [
   { label: "GPU Models", value: 3, suffix: "", icon: Cpu },
   { label: "Deploy Target", value: 60, suffix: "s", prefix: "<", icon: Timer },
   { label: "Billing", value: 1, suffix: " min", icon: Clock },
@@ -150,16 +150,17 @@ const GPU_TIERS = [
   {
     gpu: "H100 SXM",
     vram: "80 GB",
-    price: "$2.49",
+    price: "₹225 Saver · ₹299 Pro",
     gradient: "from-blue-500 to-indigo-600",
+    popular: false,
     useCases: ["LLM fine-tuning", "Inference at scale", "Distributed training"],
   },
   {
     gpu: "H200 SXM",
     vram: "141 GB",
-    price: "$3.99",
+    price: "₹349 Saver · ₹429 Pro",
     gradient: "from-violet-500 to-purple-600",
-    popular: true,
+    popular: false,
     useCases: [
       "Large LLM training",
       "High-throughput inference",
@@ -169,8 +170,9 @@ const GPU_TIERS = [
   {
     gpu: "B200 SXM",
     vram: "192 GB",
-    price: "$5.49",
+    price: "₹499 Saver (waitlist) · ₹649 Pro",
     gradient: "from-emerald-500 to-teal-600",
+    popular: false,
     useCases: [
       "Frontier model training",
       "Trillion-parameter models",
@@ -190,7 +192,7 @@ const WHY_WOLLNUT = [
   },
   {
     title: "India-First Infrastructure",
-    description: "Data stays in India. INR billing with GST invoicing. Built for Indian enterprises, researchers, and startups.",
+    description: "Data stays in India. INR billing with an invoice for every payment. Built for small Indian AI teams, researchers, and startups. Prices are ₹/hour ex-GST, billed per minute; Saver is interruptible spot capacity.",
   },
   {
     title: "Latest NVIDIA Hardware",

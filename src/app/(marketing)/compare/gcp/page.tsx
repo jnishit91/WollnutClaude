@@ -24,7 +24,7 @@ export default function CompareGCPPage() {
           features: [
             { name: "H100 available", wollnut: true, competitor: true },
             { name: "H200 available", wollnut: true, competitor: "Limited" },
-            { name: "India-based GPUs", wollnut: "GIFT City", competitor: "Mumbai (limited SKUs)" },
+            { name: "India-based GPUs", wollnut: "India (partner regions)", competitor: "Mumbai (limited SKUs)" },
             { name: "InfiniBand", wollnut: true, competitor: true },
             { name: "Multi-GPU clusters", wollnut: true, competitor: true },
           ],
@@ -43,8 +43,6 @@ export default function CompareGCPPage() {
         {
           category: "Compliance",
           features: [
-            { name: "GIFT City IFSC", wollnut: true, competitor: false },
-            { name: "0% GST (IFSC)", wollnut: true, competitor: false },
             { name: "DPDP Act compliance", wollnut: true, competitor: "Partial" },
             { name: "RBI data localization", wollnut: true, competitor: "Mumbai region only" },
           ],
@@ -59,7 +57,6 @@ export default function CompareGCPPage() {
       advantages={[
         "Up to 40% cheaper for GPU workloads",
         "Zero complexity — launch in minutes, not hours",
-        "GIFT City IFSC — 0% GST",
         "No egress fees on data transfer",
         "INR billing with Indian support",
         "OpenAI-compatible model endpoints",
