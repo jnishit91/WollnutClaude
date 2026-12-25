@@ -5,7 +5,7 @@ const sections = [
   { title: "Saver (spot) instances", content: "Saver instances run on spot capacity and are interruptible; this is labelled before purchase. Interruption itself is not refundable beyond your unused prepaid balance." },
   { title: "Downtime", content: "If downtime is caused by Wollnut Labs or its infrastructure partners, we will issue service credits for the affected period." },
   { title: "How refunds are paid", content: "Approved refunds go to the original payment method within 7–10 business days of approval." },
-  { title: "Contact", content: "To request a refund, contact support. TODO (Nishit): confirm the working support email and WhatsApp number before launch." },
+  { title: "Contact", content: "To request a refund, contact support through the channels listed on our status page." },
 ];
 export default function RefundsPage() {
   return (
