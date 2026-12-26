@@ -437,7 +437,7 @@ const SECTIONS = [
   "success": true,
   "data": {
     "balance": 25.50,
-    "currency": "USD"
+    "currency": "INR"
   }
 }`,
       },

@@ -111,14 +111,14 @@ export default function AdminDashboardPage() {
         />
         <StatCard
           label="Total Revenue"
-          value={`$${data.totalRevenue.toFixed(2)}`}
+          value={`₹${data.totalRevenue.toFixed(2)}`}
           icon={DollarSign}
           color="text-accent-amber"
           bg="bg-accent-amber/10"
         />
         <StatCard
           label="This Month"
-          value={`$${data.monthRevenue.toFixed(2)}`}
+          value={`₹${data.monthRevenue.toFixed(2)}`}
           sub={revenueGrowth !== "—" ? `${revenueGrowth}% vs last month` : undefined}
           icon={TrendingUp}
           color="text-accent-purple"
@@ -174,7 +174,7 @@ export default function AdminDashboardPage() {
                   tick={{ fill: "#868e96", fontSize: 10 }}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={(v: number) => `$${v}`}
+                  tickFormatter={(v: number) => `₹${v}`}
                 />
                 <Tooltip
                   contentStyle={{
@@ -189,7 +189,7 @@ export default function AdminDashboardPage() {
                       day: "numeric",
                     })
                   }
-                  formatter={(value: number) => [`$${value.toFixed(2)}`, "Revenue"]}
+                  formatter={(value: number) => [`₹${value.toFixed(2)}`, "Revenue"]}
                 />
                 <Area
                   type="monotone"
@@ -232,7 +232,7 @@ export default function AdminDashboardPage() {
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-semibold text-accent-green">
-                      ${user.creditsBalance.toFixed(2)}
+                      ₹${user.creditsBalance.toFixed(2)}
                     </p>
                     <p className="text-[10px] text-surface-500">
                       {user.instanceCount} instances

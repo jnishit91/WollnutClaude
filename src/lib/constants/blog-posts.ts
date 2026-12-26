@@ -75,7 +75,7 @@ The H100 remains the workhorse of AI infrastructure. With 80GB of HBM3 memory an
 - Distributed training when using 4x or 8x configurations
 - Teams with moderate budgets who need reliable performance
 
-**Pricing on Wollnut Labs:** $2.25/hr per GPU
+**Pricing on Wollnut Labs:** ₹225/hr Saver (₹299 Pro, ex-GST) per GPU
 
 ## NVIDIA H200 (141GB SXM)
 
@@ -87,7 +87,7 @@ The H200 is the H100's successor with nearly double the memory (141GB HBM3e). Th
 - Multi-modal model training that requires large context
 - Workloads bottlenecked by memory, not compute
 
-**Pricing on Wollnut Labs:** $2.75/hr per GPU
+**Pricing on Wollnut Labs:** ₹349/hr Saver (₹429 Pro, ex-GST) per GPU
 
 ## NVIDIA B200 (192GB HBM3e)
 
@@ -99,7 +99,7 @@ The B200 is NVIDIA's flagship Blackwell architecture GPU. With 192GB of memory a
 - Research pushing the boundaries of model scale
 - Teams that need the absolute best hardware available
 
-**Pricing on Wollnut Labs:** $5.90/hr per GPU
+**Pricing on Wollnut Labs:** ₹499/hr Saver waitlist (₹649 Pro, ex-GST) per GPU
 
 ## Quick Decision Guide
 
@@ -131,7 +131,7 @@ Start with an H100 for most workloads. Move to H200 when you need more memory. U
     content: `
 ## Prerequisites
 
-- A Wollnut Labs account with at least $10 in credits
+- A Wollnut Labs account with at least ₹100 in credits (ex-GST)
 - Your training dataset in JSONL format
 - Basic familiarity with Python and Hugging Face
 
@@ -213,7 +213,7 @@ Don't forget to stop your instance when training is complete! Billing stops imme
 
 ## Cost Estimate
 
-Fine-tuning Llama 4 Scout 17B on a typical dataset (10k examples, 3 epochs) takes about 2-4 hours on an H100. At $2.25/hr, that's roughly **$4.50–$9.00** total.
+Fine-tuning Llama 4 Scout 17B on a typical dataset (10k examples, 3 epochs) takes about 2-4 hours on an H100. At ₹225/hr Saver (₹299 Pro, ex-GST), that's roughly **$4.50–$9.00** total.
     `.trim(),
     author: "Wollnut Labs Team",
     category: "Tutorials",
@@ -277,7 +277,7 @@ python -m vllm.entrypoints.openai.api_server \\
 
 ## Cost
 
-Running a 7B model inference server on H100 1x costs $2.25/hr. For production workloads serving thousands of requests, this is significantly cheaper than API-based alternatives.
+Running a 7B model inference server on H100 1x costs ₹225/hr Saver (₹299 Pro, ex-GST). For production workloads serving thousands of requests, this is significantly cheaper than API-based alternatives.
     `.trim(),
     author: "Wollnut Labs Team",
     category: "Tutorials",
@@ -304,7 +304,7 @@ Most GPU cloud providers bill by the hour with a one-hour minimum. This means:
 
 At Wollnut Labs, we bill by the minute. Our background billing engine tracks each running instance and charges your credit balance every 60 seconds.
 
-**Example:** You spin up an H100 to run a quick evaluation. It takes 12 minutes. You pay for 12 minutes ($0.45), not 1 hour ($2.25). That's an 80% savings on short tasks.
+**Example:** You spin up an H100 to run a quick evaluation. It takes 12 minutes. You pay for 12 minutes (₹45 Saver), not 1 hour (₹225). That's an 80% savings on short tasks.
 
 ## How It Works
 
@@ -317,7 +317,7 @@ At Wollnut Labs, we bill by the minute. Our background billing engine tracks eac
 
 We've built multiple safety nets:
 
-- **Low balance warnings** when credits drop below $2
+- **Low balance warnings** when credits drop below ₹100
 - **Auto-stop** when credits reach zero
 - **Auto-shutdown timers** — set a max runtime when creating instances
 - **No debt** — we never charge more than your balance

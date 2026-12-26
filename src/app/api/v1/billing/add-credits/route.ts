@@ -27,7 +27,10 @@ export const POST = withErrorHandler(async (req) => {
 
   return apiSuccess({
     orderId: order.orderId,
-    amount: order.amount,
+    amount: order.amount, // paise charged, incl. GST
+    creditAmount: order.creditAmount, // ex-GST INR credit granted
+    gstAmount: order.gstAmount,
+    totalAmount: order.totalAmount,
     currency: order.currency,
     keyId: order.keyId,
     prefill: {

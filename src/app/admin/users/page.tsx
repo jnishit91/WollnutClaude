@@ -50,7 +50,7 @@ function AdjustCreditsModal({
       return data.data;
     },
     onSuccess: (data) => {
-      toast.success(`Credits updated. New balance: $${data.newBalance.toFixed(2)}`);
+      toast.success(`Credits updated. New balance: ₹${data.newBalance.toFixed(2)}`);
       queryClient.invalidateQueries({ queryKey: ["admin-users"] });
       onClose();
     },
@@ -63,7 +63,7 @@ function AdjustCreditsModal({
       <div className="relative z-10 w-full max-w-sm rounded-xl border border-surface-700 bg-surface-900 p-6 shadow-2xl">
         <h3 className="text-lg font-semibold text-white">Adjust Credits</h3>
         <p className="mt-1 text-sm text-surface-400">
-          {user.name ?? user.email} — Current: ${user.creditsBalance.toFixed(2)}
+          {user.name ?? user.email} — Current: ₹${user.creditsBalance.toFixed(2)}
         </p>
 
         <div className="mt-4 space-y-3">
@@ -212,7 +212,7 @@ export default function AdminUsersPage() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right font-mono text-white">
-                    ${user.creditsBalance.toFixed(2)}
+                    ₹${user.creditsBalance.toFixed(2)}
                   </td>
                   <td className="px-4 py-3 text-right text-surface-300">
                     {user.instanceCount}

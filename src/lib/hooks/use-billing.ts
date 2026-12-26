@@ -49,7 +49,7 @@ export function useBalance() {
 
 export function useCreateOrder() {
   return useMutation({
-    mutationFn: async (params: { amount: number; currency?: "INR" | "USD" }) => {
+    mutationFn: async (params: { amount: number; currency?: "INR" }) => {
       const res = await fetch(API_ROUTES.BILLING.ADD_CREDITS, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

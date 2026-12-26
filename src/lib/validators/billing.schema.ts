@@ -7,9 +7,9 @@ export const addCreditsSchema = z.object({
   amount: z
     .number()
     .positive("Amount must be positive")
-    .min(5, "Minimum top-up is $5")
-    .max(10000, "Maximum top-up is $10,000"),
-  currency: z.enum(["USD", "INR"]).default("USD"),
+    .min(100, "Minimum top-up is ₹100")
+    .max(100000, "Maximum top-up is ₹1,00,000"),
+  currency: z.literal("INR").default("INR"), // balances are INR-only; amount is ex-GST credit
   returnUrl: z.string().url().optional(),
 });
 
@@ -20,14 +20,14 @@ export const autoRechargeSchema = z.object({
   amount: z
     .number()
     .positive("Recharge amount must be positive")
-    .min(10, "Minimum auto-recharge is $10")
-    .max(5000, "Maximum auto-recharge is $5,000")
+    .min(100, "Minimum auto-recharge is ₹100")
+    .max(100000, "Maximum auto-recharge is ₹1,00,000")
     .optional()
     .nullable(),
   threshold: z
     .number()
-    .min(1, "Threshold must be at least $1")
-    .max(1000)
+    .min(50, "Threshold must be at least ₹50")
+    .max(10000)
     .optional()
     .nullable(),
 });

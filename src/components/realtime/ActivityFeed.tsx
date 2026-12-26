@@ -124,7 +124,7 @@ export function ActivityFeed({
             id: `credit-${Date.now()}`,
             type: "billing:credits_added",
             title: "Credits added",
-            description: `+$${Number(data.change).toFixed(2)} — Balance: $${Number(data.balance).toFixed(2)}`,
+            description: `+₹${Number(data.change).toFixed(2)} — Balance: ₹${Number(data.balance).toFixed(2)}`,
             timestamp: new Date().toISOString(),
           });
         }
@@ -134,7 +134,7 @@ export function ActivityFeed({
             id: `low-${Date.now()}`,
             type: "billing:low_balance",
             title: "Low balance warning",
-            description: `Balance is $${Number(data.balance).toFixed(2)}`,
+            description: `Balance is ₹${Number(data.balance).toFixed(2)}`,
             timestamp: new Date().toISOString(),
           });
         }

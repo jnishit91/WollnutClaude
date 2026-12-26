@@ -57,8 +57,8 @@ export default function AdminPlansPage() {
                 <th className="px-4 py-3 text-left font-medium text-surface-400">vCPUs</th>
                 <th className="px-4 py-3 text-left font-medium text-surface-400">RAM</th>
                 <th className="px-4 py-3 text-left font-medium text-surface-400">Storage</th>
-                <th className="px-4 py-3 text-right font-medium text-surface-400">Wollnut $/hr</th>
-                <th className="px-4 py-3 text-right font-medium text-surface-400">$/min</th>
+                <th className="px-4 py-3 text-right font-medium text-surface-400">Wollnut ₹/hr</th>
+                <th className="px-4 py-3 text-right font-medium text-surface-400">₹/min</th>
                 <th className="px-4 py-3 text-center font-medium text-surface-400">Available</th>
               </tr>
             </thead>
@@ -87,10 +87,10 @@ export default function AdminPlansPage() {
                     <td className="px-4 py-3 text-surface-300">{plan.ram}</td>
                     <td className="px-4 py-3 text-surface-300">{plan.storage}</td>
                     <td className="px-4 py-3 text-right font-mono text-white">
-                      ${plan.wollnutPricePerHour.toFixed(2)}
+                      ₹${plan.wollnutPricePerHour.toFixed(2)}
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-surface-400">
-                      ${plan.wollnutPricePerMinute.toFixed(4)}
+                      ₹${plan.wollnutPricePerMinute.toFixed(4)}
                     </td>
                     <td className="px-4 py-3 text-center">
                       {plan.available ? (

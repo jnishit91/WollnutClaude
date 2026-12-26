@@ -24,6 +24,8 @@ export interface GPUPlanData {
   available: boolean;
   availableCount: string | null;
   category: string;
+  tier: string;
+  currency: string;
 }
 
 export interface TemplateData {

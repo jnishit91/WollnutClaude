@@ -35,7 +35,7 @@ function GPUTable({ plans, unit }: { plans: GPUPlanData[]; unit: "hour" | "minut
             <th className="hidden px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-gray-400 md:table-cell">RAM</th>
             <th className="hidden px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-gray-400 md:table-cell">vCPUs</th>
             <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-gray-400">
-              {unit === "hour" ? "$/hour" : "$/min"}
+              {unit === "hour" ? "₹/hour" : "₹/min"}
             </th>
             <th className="px-3 py-3.5" />
           </tr>
@@ -57,7 +57,7 @@ function GPUTable({ plans, unit }: { plans: GPUPlanData[]; unit: "hour" | "minut
                 <td className="hidden px-5 py-4 text-gray-300 md:table-cell">{plan.ram}</td>
                 <td className="hidden px-5 py-4 text-gray-300 md:table-cell">{plan.vcpus}</td>
                 <td className="px-5 py-4 text-right font-semibold text-white">
-                  ${price.toFixed(unit === "minute" ? 4 : 2)}
+                  ₹${price.toFixed(unit === "minute" ? 4 : 2)}
                 </td>
                 <td className="px-3 py-4">
                   {plan.available ? (
@@ -92,7 +92,6 @@ export default function PricingPage() {
   const [daysPerMonth, setDaysPerMonth] = useState(22);
   const [gpuCount, setGpuCount] = useState(1);
   const [reserved, setReserved] = useState(false);
-  const [currency, setCurrency] = useState<"INR" | "USD">("INR");
 
   // Wollnut Pro vs E2E public list, ex-GST, checked December 2026.
   const gpuPrices: Record<string, { wollnut: number; e2e: number }> = {
@@ -105,9 +104,7 @@ export default function PricingPage() {
   const wollnutCost = totalHours * calcPrices.wollnut * reservedDiscount;
   const e2eCost = totalHours * calcPrices.e2e;
   const savings = e2eCost - wollnutCost;
-  const usdRate = 85;
-  const fmt = (v: number) =>
-    currency === "INR" ? `₹${v.toLocaleString("en-IN")}` : `$${Math.round(v / usdRate).toLocaleString()}`;
+  const fmt = (v: number) => `₹${Math.round(v).toLocaleString("en-IN")}`; // INR ex-GST only
 
   return (
     <main className="min-h-screen bg-gray-950 text-white">
@@ -269,14 +266,6 @@ export default function PricingPage() {
                   />
                   Reserved (~25% off Pro)
                 </label>
-              </div>
-              <div className="inline-flex rounded-lg border border-white/10 bg-white/5 p-0.5">
-                <button onClick={() => setCurrency("INR")} className={`rounded-md px-3 py-1 text-xs font-medium ${currency === "INR" ? "bg-indigo-600 text-white" : "text-gray-400"}`}>
-                  INR
-                </button>
-                <button onClick={() => setCurrency("USD")} className={`rounded-md px-3 py-1 text-xs font-medium ${currency === "USD" ? "bg-indigo-600 text-white" : "text-gray-400"}`}>
-                  USD
-                </button>
               </div>
             </div>
             {/* Results */}

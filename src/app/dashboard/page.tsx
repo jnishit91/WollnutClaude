@@ -57,14 +57,14 @@ function StatsCards({
     },
     {
       label: "Credits Balance",
-      value: `$${stats.creditsBalance.toFixed(2)}`,
+      value: `₹${stats.creditsBalance.toFixed(2)}`,
       icon: DollarSign,
       color: "text-brand-400",
       bg: "bg-brand-400/10",
     },
     {
       label: "This Month",
-      value: `$${stats.monthSpend.toFixed(2)}`,
+      value: `₹${stats.monthSpend.toFixed(2)}`,
       icon: Zap,
       color: "text-accent-amber",
       bg: "bg-accent-amber/10",
@@ -137,7 +137,7 @@ function UsageChart({
               tick={{ fill: "#868e96", fontSize: 10 }}
               tickLine={false}
               axisLine={false}
-              tickFormatter={(v: number) => `$${v}`}
+              tickFormatter={(v: number) => `₹${v}`}
             />
             <Tooltip
               contentStyle={{
@@ -153,7 +153,7 @@ function UsageChart({
                 })
               }
               formatter={(value: number, name: string) => [
-                name === "cost" ? `$${value.toFixed(2)}` : `${value.toFixed(1)}h`,
+                name === "cost" ? `₹${value.toFixed(2)}` : `${value.toFixed(1)}h`,
                 name === "cost" ? "Spend" : "GPU Hours",
               ]}
             />
@@ -220,7 +220,7 @@ function RecentActivity({
                 tx.amount >= 0 ? "text-accent-green" : "text-accent-red"
               }`}
             >
-              {tx.amount >= 0 ? "+" : ""}${Math.abs(tx.amount).toFixed(2)}
+              {tx.amount >= 0 ? "+" : ""}₹${Math.abs(tx.amount).toFixed(2)}
             </span>
           </div>
         ))}
@@ -271,7 +271,7 @@ function WelcomeSection({
     {
       name: "H100",
       spec: "80GB SXM",
-      price: "From $2.49/hr",
+      price: "From ₹225/hr",
       color: "text-accent-green",
       bg: "bg-accent-green/10",
       borderHover: "hover:border-accent-green/40",
@@ -279,7 +279,7 @@ function WelcomeSection({
     {
       name: "H200",
       spec: "141GB SXM",
-      price: "From $3.99/hr",
+      price: "From ₹349/hr",
       color: "text-brand-400",
       bg: "bg-brand-400/10",
       borderHover: "hover:border-brand-400/40",
@@ -287,7 +287,7 @@ function WelcomeSection({
     {
       name: "B200",
       spec: "192GB SXM",
-      price: "From $4.99/hr",
+      price: "From ₹499/hr (waitlist)",
       color: "text-accent-purple",
       bg: "bg-accent-purple/10",
       borderHover: "hover:border-accent-purple/40",

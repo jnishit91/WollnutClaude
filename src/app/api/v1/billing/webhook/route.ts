@@ -6,6 +6,7 @@ import { razorpayService } from "@/lib/services/razorpay.service";
 import { billingService } from "@/lib/services/billing.service";
 import prisma from "@/lib/prisma";
 import { createLogger } from "@/lib/utils/logger";
+import { gstBreakup } from "@/lib/constants/currency";
 
 const log = createLogger("razorpay-webhook");
 
@@ -47,35 +48,37 @@ export async function POST(req: Request) {
         const payment = event.payload.payment.entity;
         const notes = payment.notes as Record<string, string> | undefined;
         const userId = notes?.userId;
-        const amount = parseFloat(notes?.amount ?? "0");
+        const amount = parseFloat(notes?.creditAmount ?? notes?.amount ?? "0"); // ex-GST INR credit
+        const { gstAmount, totalPaise } = gstBreakup(amount);
+        const valid =
+          payment.currency === "INR" && amount > 0 && Number(payment.amount) === totalPaise;
 
-        if (userId && amount > 0) {
-          // Check if we already processed this payment (idempotency)
-          const existing = await prisma.transaction.findFirst({
-            where: { razorpayPaymentId: payment.id },
-          });
+        if (userId && valid) {
+          // Idempotent inside addCredits (and razorpayPaymentId is @unique):
+          // whichever of verify-payment / webhook lands second is a no-op.
+          const { duplicate } = await billingService.addCredits(
+            userId,
+            amount,
+            payment.id,
+            payment.order_id,
+            "CREDIT_PURCHASE",
+            { taxableAmount: amount, gstAmount }
+          );
 
-          if (!existing) {
-            await billingService.addCredits(
-              userId,
-              amount,
-              payment.id,
-              payment.order_id,
-              "CREDIT_PURCHASE"
-            );
-
+          if (!duplicate) {
             await prisma.notification.create({
               data: {
                 userId,
                 type: "credits_added",
                 title: "Credits Added",
-                message: `$${amount.toFixed(2)} credits have been added to your account.`,
+                message: `₹${amount.toFixed(2)} credits (ex-GST) have been added to your account.`,
                 actionUrl: "/dashboard/billing",
               },
             });
-
             log.info("Credits added via webhook", { userId, amount });
           }
+        } else if (userId) {
+          log.warn("Webhook payment failed INR/GST validation", { userId, paymentId: payment.id });
         }
         break;
       }

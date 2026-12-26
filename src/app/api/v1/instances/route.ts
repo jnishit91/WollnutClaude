@@ -129,6 +129,8 @@ export const POST = withErrorHandler(async (req) => {
       vcpus: plan.vcpus,
       ram: plan.ram,
       storageGb: data.storageGb,
+      tier: plan.tier,
+      currency: "INR",
       pricePerHour: plan.wollnutPricePerHour,
       pricePerMinute: plan.wollnutPricePerMinute,
       sshKeyId,

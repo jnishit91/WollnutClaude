@@ -3,6 +3,7 @@
 // Run with: npm run worker
 
 import { createLogger } from "@/lib/utils/logger";
+import { createServer } from "http";
 import { startBillingCron } from "./billing-cron";
 import { startStatusSync } from "./status-sync";
 import { startAutoShutdownWorker } from "./auto-shutdown";
@@ -26,6 +27,17 @@ async function main() {
   log.info(
     "Wollnut Workers started: billing-cron (60s), status-sync (30s), auto-shutdown"
   );
+
+  // Optional health endpoint for the worker host (Railway/Render/VPS checks).
+  const healthPort = Number(process.env.WORKER_HEALTH_PORT || process.env.PORT || 0);
+  if (healthPort > 0) {
+    createServer((req, res) => {
+      if (req.url === "/health") {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: true, workers: ["billing", "status-sync", "auto-shutdown"] }));
+      } else { res.writeHead(404); res.end(); }
+    }).listen(healthPort, () => log.info(`Worker health endpoint on :${healthPort}/health`));
+  }
 
   // Keep process running
   process.on("SIGTERM", () => {

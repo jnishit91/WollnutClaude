@@ -90,7 +90,7 @@ export default function AdminInstancesPage() {
                 <th className="px-4 py-3 text-left font-medium text-surface-400">Status</th>
                 <th className="px-4 py-3 text-left font-medium text-surface-400">GPU</th>
                 <th className="px-4 py-3 text-left font-medium text-surface-400">IP</th>
-                <th className="px-4 py-3 text-right font-medium text-surface-400">$/hr</th>
+                <th className="px-4 py-3 text-right font-medium text-surface-400">₹/hr</th>
                 <th className="px-4 py-3 text-right font-medium text-surface-400">Total Billed</th>
                 <th className="px-4 py-3 text-left font-medium text-surface-400">Created</th>
               </tr>
@@ -129,10 +129,10 @@ export default function AdminInstancesPage() {
                     {inst.ipAddress ?? "—"}
                   </td>
                   <td className="px-4 py-3 text-right font-mono text-white">
-                    ${inst.pricePerHour.toFixed(2)}
+                    ₹${inst.pricePerHour.toFixed(2)}
                   </td>
                   <td className="px-4 py-3 text-right font-mono text-surface-300">
-                    ${inst.totalBilledAmount.toFixed(2)}
+                    ₹${inst.totalBilledAmount.toFixed(2)}
                   </td>
                   <td className="px-4 py-3 text-surface-400">
                     {new Date(inst.createdAt).toLocaleDateString("en-US", {

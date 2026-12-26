@@ -147,7 +147,7 @@ function BillingPageContent() {
           <div>
             <p className="text-sm text-surface-400">Current Balance</p>
             <p className="text-3xl font-bold text-white">
-              ${balanceData?.balance.toFixed(2) ?? "0.00"}
+              ₹${balanceData?.balance.toFixed(2) ?? "0.00"}
             </p>
           </div>
         </div>
@@ -157,7 +157,7 @@ function BillingPageContent() {
           <div className="rounded-lg bg-surface-800/50 p-3">
             <p className="text-xs text-surface-500">This Month</p>
             <p className="mt-1 text-lg font-semibold text-white">
-              ${usage?.totalSpend.toFixed(2) ?? "0.00"}
+              ₹${usage?.totalSpend.toFixed(2) ?? "0.00"}
             </p>
           </div>
           <div className="rounded-lg bg-surface-800/50 p-3">
@@ -207,7 +207,7 @@ function BillingPageContent() {
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="text-xs font-medium text-surface-400">
-                Recharge Amount ($)
+                Recharge Amount (₹)
               </label>
               <input
                 type="number"
@@ -220,7 +220,7 @@ function BillingPageContent() {
             </div>
             <div>
               <label className="text-xs font-medium text-surface-400">
-                When balance drops below ($)
+                When balance drops below (₹)
               </label>
               <input
                 type="number"
@@ -294,7 +294,7 @@ function BillingPageContent() {
                   stroke="#5c7cfa"
                   fill="#5c7cfa"
                   fillOpacity={0.1}
-                  name="Cost ($)"
+                  name="Cost (₹)"
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -315,7 +315,7 @@ function BillingPageContent() {
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="cost" fill="#5c7cfa" radius={[4, 4, 0, 0]} name="Cost ($)" />
+                <Bar dataKey="cost" fill="#5c7cfa" radius={[4, 4, 0, 0]} name="Cost (₹)" />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -384,11 +384,11 @@ function BillingPageContent() {
                       ) : (
                         <ArrowDownRight className="h-3 w-3" />
                       )}
-                      ${Math.abs(tx.amount).toFixed(2)}
+                      ₹${Math.abs(tx.amount).toFixed(2)}
                     </span>
                   </td>
                   <td className="py-3 text-right text-surface-400">
-                    ${tx.balance.toFixed(2)}
+                    ₹${tx.balance.toFixed(2)}
                   </td>
                 </tr>
               ))}
@@ -453,7 +453,7 @@ function BillingPageContent() {
                 <tr key={inv.month} className="text-surface-300">
                   <td className="py-3 font-medium text-white">{inv.month}</td>
                   <td className="py-3 text-right">
-                    ${inv.totalAmount.toFixed(2)}
+                    ₹${inv.totalAmount.toFixed(2)}
                   </td>
                   <td className="py-3 text-right">
                     {inv.totalHours.toFixed(1)}h

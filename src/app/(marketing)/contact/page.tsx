@@ -12,17 +12,13 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSending(true);
-    // Simulate form submission
-    await new Promise((r) => setTimeout(r, 1000));
-    toast.success("Message sent! We'll get back to you within 24 hours.");
-    setName("");
-    setEmail("");
-    setSubject("");
-    setMessage("");
-    setSending(false);
+    // No server-side inbox is wired yet: hand the message to the visitor's
+    // own email app addressed to support, rather than pretending it was sent.
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:support@wollnutlabs.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    toast.info("Opening your email app — press send there to reach us.");
   };
 
   return (
@@ -53,7 +49,7 @@ export default function ContactPage() {
             <div>
               <h2 className="text-lg font-semibold text-white">Get in Touch</h2>
               <p className="mt-2 text-sm text-surface-400">
-                Our team typically responds within 24 hours on business days.
+                Email/WhatsApp reply within 2 working hours, Monday–Saturday, once we launch. The form opens your email app.
               </p>
             </div>
 
@@ -149,7 +145,7 @@ export default function ContactPage() {
               className="flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-700 disabled:opacity-50"
             >
               <Send className="h-4 w-4" />
-              {sending ? "Sending..." : "Send Message"}
+              {sending ? "Opening email..." : "Send via Email"}
             </button>
           </form>
         </div>

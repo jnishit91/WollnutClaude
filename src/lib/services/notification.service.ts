@@ -51,7 +51,7 @@ class NotificationService {
       userId,
       "low_credits",
       "Low Credits Warning",
-      `Your balance is $${balance.toFixed(2)}. Add credits to avoid instance auto-stop.`,
+      `Your balance is ₹${balance.toFixed(2)}. Add credits to avoid instance auto-stop.`,
       "/dashboard/billing"
     );
   }

@@ -113,7 +113,10 @@ model User {
   hashedPassword  String?
   image           String?
   role            Role      @default(USER)
-  creditsBalance  Decimal   @default(0) @db.Decimal(12, 4)
+  creditsBalance  Decimal   @default(0) @db.Decimal(12, 4) // INR-denominated: 1 unit = ₹1 ex-GST usage
+  currency        String    @default("INR")
+  gstin           String?   // buyer GSTIN for tax invoices
+  placeOfSupply   String?   // state code/name for CGST+SGST vs IGST
   autoRecharge    Boolean   @default(false)
   autoRechargeAmt Decimal?  @db.Decimal(10, 2)
   autoRechargeAt  Decimal?  @db.Decimal(10, 2) // threshold that triggers recharge
@@ -162,8 +165,10 @@ model Instance {
   storageGb  Int
 
   // Pricing (locked at creation time)
-  pricePerHour   Decimal @db.Decimal(10, 4)
-  pricePerMinute Decimal @db.Decimal(10, 6)
+  tier           String  @default("PRO") // "SAVER" (spot/interruptible) | "PRO" (guaranteed)
+  currency       String  @default("INR")
+  pricePerHour   Decimal @db.Decimal(10, 4) // INR ex-GST
+  pricePerMinute Decimal @db.Decimal(10, 6) // INR ex-GST
 
   // Access details (populated after provisioning)
   ipAddress    String?
@@ -261,9 +266,11 @@ model GPUPlan {
   ram                   String
   storage               String
   infiniband            String?
-  e2ePricePerHour       Decimal @db.Decimal(10, 4)
-  wollnutPricePerHour   Decimal @db.Decimal(10, 4)
-  wollnutPricePerMinute Decimal @db.Decimal(10, 6)
+  tier                  String  @default("PRO") // "SAVER" | "PRO"
+  currency              String  @default("INR")
+  e2ePricePerHour       Decimal @db.Decimal(10, 4) // provider cost, INR once supply is signed
+  wollnutPricePerHour   Decimal @db.Decimal(10, 4) // INR ex-GST
+  wollnutPricePerMinute Decimal @db.Decimal(10, 6) // INR ex-GST
   available             Boolean @default(true)
   availableCount        String? // "1x, 2x, 4x, 8x"
   sortOrder             Int     @default(0)
@@ -338,7 +345,10 @@ model Transaction {
   amount          Decimal         @db.Decimal(12, 4)
   balance         Decimal         @db.Decimal(12, 4) // balance AFTER this transaction
   description     String
-  razorpayPaymentId String?
+  currency          String          @default("INR")
+  taxableAmount     Decimal?        @db.Decimal(12, 2) // ex-GST amount for purchases
+  gstAmount         Decimal?        @db.Decimal(12, 2) // GST charged on top, if any
+  razorpayPaymentId String?         @unique // idempotency: one credit per payment
   razorpayOrderId   String?
   instanceId      String?
   metadata        Json?           // flexible extra data
@@ -373,10 +383,19 @@ model Invoice {
   userId      String
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   month       String   // "2026-03"
-  totalAmount Decimal  @db.Decimal(12, 2)
-  currency    String   @default("USD")
-  breakdown   Json     // detailed per-instance breakdown
-  pdfUrl      String?
+  invoiceNumber String?  @unique // assigned at issue, e.g. WN/2026-27/0001
+  taxableAmount Decimal  @default(0) @db.Decimal(12, 2) // ex-GST
+  cgstAmount    Decimal  @default(0) @db.Decimal(12, 2)
+  sgstAmount    Decimal  @default(0) @db.Decimal(12, 2)
+  igstAmount    Decimal  @default(0) @db.Decimal(12, 2)
+  totalAmount   Decimal  @db.Decimal(12, 2) // taxable + GST
+  currency      String   @default("INR")
+  sacCode       String   @default("998315") // confirm with CA before first issue
+  placeOfSupply String?
+  buyerGstin    String?
+  sellerGstin   String?  // from WOLLNUT_GSTIN env at issue; never hard-code
+  breakdown     Json     // detailed per-instance breakdown
+  pdfUrl        String?
   sentAt      DateTime?
   createdAt   DateTime @default(now())
 

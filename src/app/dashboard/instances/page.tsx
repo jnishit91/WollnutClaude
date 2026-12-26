@@ -216,7 +216,7 @@ export default function InstancesPage() {
                   {
                     gpu: "H100",
                     spec: "80GB SXM · 1x GPU",
-                    price: "$2.49/hr",
+                    price: "₹225/hr Saver",
                     color: "text-accent-green",
                     bg: "bg-accent-green/10",
                     borderHover: "hover:border-accent-green/40",
@@ -224,7 +224,7 @@ export default function InstancesPage() {
                   {
                     gpu: "H200",
                     spec: "141GB SXM · 1x GPU",
-                    price: "$3.99/hr",
+                    price: "₹349/hr Saver",
                     color: "text-brand-400",
                     bg: "bg-brand-400/10",
                     borderHover: "hover:border-brand-400/40",
@@ -232,7 +232,7 @@ export default function InstancesPage() {
                   {
                     gpu: "B200",
                     spec: "192GB SXM · 1x GPU",
-                    price: "$4.99/hr",
+                    price: "₹499/hr Saver (waitlist)",
                     color: "text-accent-purple",
                     bg: "bg-accent-purple/10",
                     borderHover: "hover:border-accent-purple/40",
@@ -337,7 +337,7 @@ export default function InstancesPage() {
                       {instance.name}
                     </Link>
                     <p className="text-xs text-surface-500">
-                      {instance.gpuType} {instance.gpuCount > 1 ? `x${instance.gpuCount}` : ""} &middot; ${instance.pricePerHour.toFixed(2)}/hr
+                      {instance.gpuType} {instance.gpuCount > 1 ? `x${instance.gpuCount}` : ""} &middot; ₹${instance.pricePerHour.toFixed(2)}/hr
                     </p>
                   </div>
 
@@ -363,7 +363,7 @@ export default function InstancesPage() {
                   </div>
 
                   <div className="text-sm font-medium text-surface-200">
-                    ${instance.totalBilledAmount.toFixed(2)}
+                    ₹${instance.totalBilledAmount.toFixed(2)}
                   </div>
 
                   <div className="flex justify-end">

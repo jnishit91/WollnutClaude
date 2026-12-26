@@ -4,14 +4,15 @@ import { motion } from "framer-motion";
 import { Rocket } from "lucide-react";
 
 const SERVICES = [
-  { name: "Web Dashboard" },
-  { name: "REST API" },
-  { name: "Instance Provisioning" },
-  { name: "Billing & Payments" },
-  { name: "Authentication" },
-  { name: "GPU Infrastructure" },
-  { name: "Background Jobs" },
-  { name: "Database" },
+  { name: "Website", state: "Live" },
+  { name: "Web Dashboard", state: "Pilot" },
+  { name: "Authentication", state: "Pilot" },
+  { name: "REST API", state: "In development" },
+  { name: "Instance Provisioning", state: "Not yet live" },
+  { name: "Billing & Payments", state: "Not yet live" },
+  { name: "GPU Infrastructure", state: "Supply being arranged" },
+  { name: "Background Jobs", state: "Not yet live" },
+  { name: "Model Endpoints", state: "Coming soon" },
 ];
 
 export default function StatusPage() {
@@ -31,7 +32,7 @@ export default function StatusPage() {
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/5 px-4 py-2">
               <Rocket className="h-5 w-5 text-brand-400" />
               <span className="text-sm font-medium text-brand-400">
-                Launching Soon — Not Yet Live
+                Pre-Launch — Pilot Access
               </span>
             </div>
           </motion.div>
@@ -53,7 +54,7 @@ export default function StatusPage() {
               </span>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-surface-500">
-                  Coming Soon
+                  {service.state}
                 </span>
                 <div className="h-2 w-2 rounded-full bg-surface-600" />
               </div>
@@ -64,8 +65,9 @@ export default function StatusPage() {
         {/* Info note */}
         <div className="mt-10 rounded-xl border border-brand-500/20 bg-brand-500/5 p-6 text-center">
           <p className="text-sm text-surface-300">
-            Wollnut Labs is currently in development. This status page will show
-            real-time system health once we launch. Support promise at launch: email/WhatsApp reply within 2 working hours, Monday–Saturday.
+            Wollnut Labs is pre-launch: the website is live and GPU supply is
+            being arranged. Nothing above marked “not yet live” is sold today.
+            Support promise at launch: email/WhatsApp reply within 2 working hours, Monday–Saturday.
           </p>
         </div>
 

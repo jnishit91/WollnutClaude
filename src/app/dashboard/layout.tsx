@@ -167,7 +167,7 @@ function CreditsDisplay() {
     >
       <span className="text-xs text-surface-400">Credits</span>
       <span className={`text-sm font-semibold ${colorClass}`}>
-        ${balance.toFixed(2)}
+        ₹${balance.toFixed(2)}
       </span>
     </Link>
   );
