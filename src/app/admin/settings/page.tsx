@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Settings, Save } from "lucide-react";
 
 export default function AdminSettingsPage() {
-  const [newUserCredits, setNewUserCredits] = useState("5.00");
+  const [newUserCredits, setNewUserCredits] = useState("0.00");
   const [lowCreditsThreshold, setLowCreditsThreshold] = useState("2.00");
   const [saving, setSaving] = useState(false);
 
@@ -41,7 +41,7 @@ export default function AdminSettingsPage() {
                 className="mt-1 w-full rounded-lg border border-surface-700 bg-surface-800 px-3 py-2 text-sm text-white focus:border-brand-500 focus:outline-none"
               />
               <p className="mt-1 text-xs text-surface-500">
-                Amount of free credits given to new users on signup.
+                Signup credits are disabled; new accounts start with a $0 balance.
               </p>
             </div>
             <div>
@@ -72,7 +72,7 @@ export default function AdminSettingsPage() {
           </p>
           <div className="mt-4 space-y-2">
             {[
-              { key: "NEW_USER_CREDITS", desc: "Signup bonus amount" },
+              { key: "NEW_USER_CREDITS", desc: "Signup bonus amount (disabled)" },
               { key: "LOW_CREDITS_THRESHOLD", desc: "Low balance warning level" },
               { key: "E2E_API_TOKEN", desc: "E2E Networks API token" },
               { key: "RAZORPAY_KEY_ID", desc: "Razorpay API key" },

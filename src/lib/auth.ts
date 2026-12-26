@@ -106,56 +106,9 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async signIn({ user, account }) {
-      // On first OAuth sign-up, grant free credits
-      if (account && account.type === "oauth" && user.id) {
-        try {
-          const existingUser = await prisma.user.findUnique({
-            where: { id: user.id },
-            select: { createdAt: true, creditsBalance: true },
-          });
-
-          // If user was just created (within last 30 seconds), grant welcome credits
-          if (existingUser) {
-            const isNew =
-              Date.now() - existingUser.createdAt.getTime() < 30_000;
-            if (isNew && Number(existingUser.creditsBalance) === 0) {
-              // Look up welcome credits from SystemSetting
-              const setting = await prisma.systemSetting.findUnique({
-                where: { key: "new_user_credits" },
-              });
-              const credits = setting
-                ? Number((setting.value as { amount?: number }).amount ?? 5)
-                : 5;
-
-              await prisma.$transaction([
-                prisma.user.update({
-                  where: { id: user.id },
-                  data: { creditsBalance: { increment: credits } },
-                }),
-                prisma.transaction.create({
-                  data: {
-                    userId: user.id,
-                    type: "BONUS",
-                    amount: credits,
-                    balance: credits,
-                    description: `Welcome bonus: $${credits} free credits`,
-                  },
-                }),
-              ]);
-
-              log.info("Granted welcome credits to new OAuth user", {
-                userId: user.id,
-                credits,
-              });
-            }
-          }
-        } catch (error) {
-          log.error("Failed to grant welcome credits", error);
-          // Don't block sign-in if credit grant fails
-        }
-      }
-
+    async signIn() {
+      // No signup/trial credit: new OAuth accounts keep the schema
+      // default zero balance. Existing balances are untouched.
       return true;
     },
 

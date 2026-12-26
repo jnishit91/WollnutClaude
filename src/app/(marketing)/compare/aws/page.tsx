@@ -15,7 +15,7 @@ export default function CompareAWSPage() {
             { name: "Per-minute billing", wollnut: true, competitor: false },
             { name: "INR billing", wollnut: true, competitor: false },
             { name: "No upfront commitment", wollnut: true, competitor: true },
-            { name: "Free credits on signup", wollnut: "₹500 free", competitor: "Free tier (limited)" },
+            { name: "Free credits on signup", wollnut: false, competitor: "Free tier (limited)" },
             { name: "Transparent pricing", wollnut: true, competitor: false },
           ],
         },

@@ -148,16 +148,16 @@ export function ComparisonPage({
       {/* CTA */}
       <section className="border-t border-white/10 py-16 text-center">
         <div className="mx-auto max-w-lg px-4">
-          <h2 className="text-2xl font-bold">Try Wollnut Free</h2>
+          <h2 className="text-2xl font-bold">Try Wollnut</h2>
           <p className="mt-3 text-gray-400">
-            Start with ₹500 free credit. No credit card required.
+            Sign up, add credits, and deploy in minutes.
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/auth/signup"
               className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-500"
             >
-              Get Started Free <ArrowRight className="h-4 w-4" />
+              Get Started <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/pricing"

@@ -39,46 +39,21 @@ export const POST = withErrorHandler(async (req) => {
   // Hash password
   const hashedPassword = await bcrypt.hash(data.password, 12);
 
-  // Look up welcome credits
-  const setting = await prisma.systemSetting.findUnique({
-    where: { key: "new_user_credits" },
-  });
-  const credits = setting
-    ? Number((setting.value as { amount?: number }).amount ?? 5)
-    : 5;
-
-  // Create user with welcome credits
-  const user = await prisma.$transaction(async (tx) => {
-    const newUser = await tx.user.create({
-      data: {
-        name: data.name,
-        email: data.email,
-        hashedPassword,
-        creditsBalance: credits,
-      },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        creditsBalance: true,
-        createdAt: true,
-      },
-    });
-
-    // Record welcome bonus transaction
-    if (credits > 0) {
-      await tx.transaction.create({
-        data: {
-          userId: newUser.id,
-          type: "BONUS",
-          amount: credits,
-          balance: credits,
-          description: `Welcome bonus: $${credits} free credits`,
-        },
-      });
-    }
-
-    return newUser;
+  // No signup/trial credit: new accounts start with a zero balance.
+  const user = await prisma.user.create({
+    data: {
+      name: data.name,
+      email: data.email,
+      hashedPassword,
+      creditsBalance: 0,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      creditsBalance: true,
+      createdAt: true,
+    },
   });
 
   log.info("New user registered", { userId: user.id, email: user.email });

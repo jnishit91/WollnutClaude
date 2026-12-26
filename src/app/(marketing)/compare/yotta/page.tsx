@@ -14,7 +14,7 @@ export default function CompareYottaPage() {
           features: [
             { name: "Self-serve signup", wollnut: true, competitor: false },
             { name: "Instant GPU launch", wollnut: "Under 60 seconds", competitor: "Sales-driven" },
-            { name: "Free credits on signup", wollnut: "₹500 free", competitor: false },
+            { name: "Free credits on signup", wollnut: false, competitor: false },
             { name: "No minimum commitment", wollnut: true, competitor: "Enterprise contracts" },
             { name: "Individual developer access", wollnut: true, competitor: false },
           ],

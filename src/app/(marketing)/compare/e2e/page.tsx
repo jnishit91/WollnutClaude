@@ -14,7 +14,7 @@ export default function CompareE2EPage() {
           features: [
             { name: "Per-minute billing", wollnut: true, competitor: false },
             { name: "H100 price (ex-GST)", wollnut: "₹225/hr Saver · ₹299 Pro", competitor: "₹379/hr" },
-            { name: "Free credits on signup", wollnut: "₹500 free", competitor: false },
+            { name: "Free credits on signup", wollnut: false, competitor: false },
           ],
         },
         {

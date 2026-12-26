@@ -15,7 +15,7 @@ export default function CompareGCPPage() {
             { name: "Per-minute billing", wollnut: true, competitor: "Per-second" },
             { name: "INR billing", wollnut: true, competitor: false },
             { name: "Transparent pricing", wollnut: true, competitor: "Complex tiers" },
-            { name: "Free credits on signup", wollnut: "₹500 free", competitor: "$300 trial" },
+            { name: "Free credits on signup", wollnut: false, competitor: "$300 trial" },
             { name: "No egress fees", wollnut: true, competitor: false },
           ],
         },
