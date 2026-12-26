@@ -101,7 +101,7 @@ export default function AboutPage() {
         <div className="rounded-xl border border-brand-500/20 bg-brand-500/5 p-8 text-center">
           <h3 className="text-xl font-bold text-white">Ready to build?</h3>
           <p className="mt-2 text-surface-400">
-            Sign up free and get $5 in GPU credits to get started.
+            Sign up, add credits, and deploy GPUs in under a minute.
           </p>
           <Link
             href="/auth/signup"

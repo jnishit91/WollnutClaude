@@ -820,7 +820,7 @@ export default function HomePage() {
               </h2>
               <p className="mx-auto mt-6 max-w-xl text-lg text-surface-400 leading-relaxed">
                 We&apos;re launching soon. Join the waitlist to get early access
-                and free GPU credits when we go live.
+                when we go live.
               </p>
 
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

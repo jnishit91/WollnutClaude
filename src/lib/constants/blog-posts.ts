@@ -37,7 +37,7 @@ The GPU cloud market has been dominated by providers that require long-term comm
 
 ## Getting Started
 
-1. Sign up and receive $5 in free credits
+1. Sign up and add credits
 2. Choose a GPU plan and template
 3. Launch your instance and SSH in
 4. Start training, fine-tuning, or running inference
@@ -326,7 +326,7 @@ We've built multiple safety nets:
 
 Our users report 40-60% cost savings compared to hourly-billed providers, especially during development and experimentation phases. The savings come from eliminating wasted minutes at the end of each session.
 
-Start with $5 in free credits and see the difference.
+Sign up, add credits, and see the difference.
     `.trim(),
     author: "Wollnut Labs Team",
     category: "Product",

@@ -302,7 +302,7 @@ export default function PricingPage() {
                 href="/auth/signup"
                 className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
               >
-                Start with ₹500 Free Credit <ArrowRight className="h-4 w-4" />
+                Get Started <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -331,7 +331,7 @@ export default function PricingPage() {
           <p className="mt-3 text-gray-400">₹/hour ex-GST, per-minute billing. Saver is interruptible spot capacity; Pro is guaranteed.</p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link href="/auth/signup" className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-500">
-              Get Started Free <ArrowRight className="h-4 w-4" />
+              Get Started <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/developers" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-6 py-3 font-semibold text-gray-300 hover:border-white/30 hover:text-white">
               View API Docs

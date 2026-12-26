@@ -284,14 +284,14 @@ console.log(response.choices[0].message.content);`,
         <div className="mx-auto max-w-lg px-4">
           <h2 className="text-2xl font-bold">Deploy Your First Endpoint</h2>
           <p className="mt-3 text-gray-400">
-            Go from model to production API in under 60 seconds. Start with ₹500 free credit.
+            Go from model to production API in under 60 seconds, billed per minute.
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/auth/signup"
               className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-500"
             >
-              Get Started Free <ArrowRight className="h-4 w-4" />
+              Get Started <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/playground"

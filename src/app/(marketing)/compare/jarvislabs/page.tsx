@@ -13,7 +13,7 @@ export default function CompareJarvisLabsPage() {
           category: "Pricing & Billing",
           features: [
             { name: "Per-minute billing", wollnut: true, competitor: true },
-            { name: "Free credits on signup", wollnut: "₹500 free", competitor: "Limited" },
+            { name: "Free credits on signup", wollnut: false, competitor: "Limited" },
             { name: "INR billing", wollnut: true, competitor: true },
           ],
         },

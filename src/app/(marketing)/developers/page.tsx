@@ -467,14 +467,14 @@ Authorization: Bearer wn_ak_a1b2c3d4e5f6...`}
             Start building today
           </h3>
           <p className="mt-2 text-surface-400">
-            Sign up for free and get $5 in credits to explore the API.
+            Sign up and explore the API with per-minute billing.
           </p>
           <div className="mt-6 flex items-center justify-center gap-4">
             <Link
               href="/auth/signup"
               className="rounded-lg bg-brand-600 px-6 py-3 text-sm font-medium text-white hover:bg-brand-700"
             >
-              Get Started Free
+              Get Started
             </Link>
             <Link
               href="/docs"
