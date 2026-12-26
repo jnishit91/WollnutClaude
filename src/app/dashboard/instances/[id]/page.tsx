@@ -253,26 +253,26 @@ export default function InstanceDetailPage() {
             <div className="flex justify-between">
               <span className="text-surface-400">Price / hour</span>
               <span className="font-medium text-white">
-                ${pricePerHour.toFixed(2)}
+                ₹${pricePerHour.toFixed(2)}
               </span>
             </div>
             <div className="flex justify-between">
               <span className="text-surface-400">Price / minute</span>
               <span className="text-surface-300">
-                ${pricePerMinute.toFixed(4)}
+                ₹${pricePerMinute.toFixed(4)}
               </span>
             </div>
             <hr className="border-surface-800" />
             <div className="flex justify-between">
               <span className="text-surface-400">Total billed</span>
               <span className="text-lg font-bold text-white">
-                ${totalBilled.toFixed(2)}
+                ₹${totalBilled.toFixed(2)}
               </span>
             </div>
             <div className="flex justify-between">
               <span className="text-surface-400">Your balance</span>
               <span className="font-medium text-accent-green">
-                ${creditsBalance.toFixed(2)}
+                ₹${creditsBalance.toFixed(2)}
               </span>
             </div>
             <div className="flex justify-between">

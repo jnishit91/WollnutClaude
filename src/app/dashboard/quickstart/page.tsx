@@ -34,7 +34,7 @@ const STEPS = [
     icon: CreditCard,
     href: "/dashboard/billing",
     code: null,
-    tip: "New accounts start with $0 balance. Add at least $5 to get started.",
+    tip: "New accounts start with ₹0 balance. Add at least ₹100 (ex-GST) to get started.",
   },
   {
     id: 3,

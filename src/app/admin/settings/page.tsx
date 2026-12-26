@@ -32,7 +32,7 @@ export default function AdminSettingsPage() {
           <div className="mt-4 space-y-4">
             <div>
               <label className="text-sm font-medium text-surface-300">
-                New User Signup Credits (USD)
+                New User Signup Credits (INR)
               </label>
               <input
                 type="number"
@@ -41,12 +41,12 @@ export default function AdminSettingsPage() {
                 className="mt-1 w-full rounded-lg border border-surface-700 bg-surface-800 px-3 py-2 text-sm text-white focus:border-brand-500 focus:outline-none"
               />
               <p className="mt-1 text-xs text-surface-500">
-                Signup credits are disabled; new accounts start with a $0 balance.
+                Signup credits are disabled; new accounts start with a ₹0 balance.
               </p>
             </div>
             <div>
               <label className="text-sm font-medium text-surface-300">
-                Low Credits Warning Threshold (USD)
+                Low Credits Warning Threshold (INR)
               </label>
               <input
                 type="number"

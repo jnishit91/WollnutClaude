@@ -8,7 +8,7 @@ import type { Instance } from "@prisma/client";
 
 const log = createLogger("billing");
 
-const LOW_CREDITS_THRESHOLD = 2; // $2
+const LOW_CREDITS_THRESHOLD = 100; // ₹100
 
 class BillingService {
   /**
@@ -16,12 +16,28 @@ class BillingService {
    */
   async addCredits(
     userId: string,
-    amount: number,
+    amount: number, // INR ex-GST credit; 1 unit = ₹1
     razorpayPaymentId?: string,
     razorpayOrderId?: string,
-    type: "CREDIT_PURCHASE" | "BONUS" | "PROMO" | "REFUND" = "CREDIT_PURCHASE"
-  ): Promise<number> {
+    type: "CREDIT_PURCHASE" | "BONUS" | "PROMO" | "REFUND" = "CREDIT_PURCHASE",
+    tax?: { taxableAmount: number; gstAmount: number }
+  ): Promise<{ balance: number; duplicate: boolean }> {
     const result = await prisma.$transaction(async (tx) => {
+      // Idempotency: verify-payment and webhook race on the same payment.
+      // razorpayPaymentId is also @unique in the schema as a backstop.
+      if (razorpayPaymentId) {
+        const existing = await tx.transaction.findFirst({
+          where: { razorpayPaymentId },
+          select: { balance: true },
+        });
+        if (existing) {
+          const user = await tx.user.findUniqueOrThrow({
+            where: { id: userId },
+            select: { creditsBalance: true },
+          });
+          return { balance: Number(user.creditsBalance), duplicate: true };
+        }
+      }
       const user = await tx.user.update({
         where: { id: userId },
         data: { creditsBalance: { increment: amount } },
@@ -38,17 +54,20 @@ class BillingService {
           balance: newBalance,
           description:
             type === "CREDIT_PURCHASE"
-              ? `Credits purchased: $${amount.toFixed(2)}`
-              : `${type}: $${amount.toFixed(2)}`,
+              ? `Credits purchased: ₹${amount.toFixed(2)} (ex-GST)`
+              : `${type}: ₹${amount.toFixed(2)}`,
+          currency: "INR",
+          taxableAmount: tax?.taxableAmount ?? null,
+          gstAmount: tax?.gstAmount ?? null,
           razorpayPaymentId: razorpayPaymentId ?? null,
           razorpayOrderId: razorpayOrderId ?? null,
         },
       });
 
-      return newBalance;
+      return { balance: newBalance, duplicate: false };
     });
 
-    log.info("Credits added", { userId, amount, type, newBalance: result });
+    log.info("Credits added", { userId, amount, type, newBalance: result.balance, duplicate: result.duplicate });
     return result;
   }
 
@@ -174,6 +193,7 @@ class BillingService {
             amount: -chargeAmount,
             balance: updatedBalance,
             description: `Usage: ${instance.name} (${minutes} min)`,
+            currency: "INR",
             instanceId: instance.id,
           },
         });
@@ -234,7 +254,7 @@ class BillingService {
             userId: instance.userId,
             type: "low_credits",
             title: "Low Credits Warning",
-            message: `Your balance is $${newBalance.toFixed(2)}. Add credits to avoid instance auto-stop.`,
+            message: `Your balance is ₹${newBalance.toFixed(2)}. Add credits to avoid instance auto-stop.`,
             actionUrl: "/dashboard/billing",
           },
         });

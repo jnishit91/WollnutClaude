@@ -4,10 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { X } from "lucide-react";
 import { useCreateOrder, useVerifyPayment } from "@/lib/hooks/use-billing";
-import {
-  CREDIT_TOPUP_OPTIONS_USD,
-  CREDIT_TOPUP_OPTIONS_INR,
-} from "@/types/billing.types";
+import { CREDIT_TOPUP_OPTIONS_INR } from "@/types/billing.types";
 import { Spinner } from "@/components/shared/Spinner";
 
 declare global {
@@ -25,7 +22,7 @@ interface Props {
 }
 
 export function AddCreditsModal({ open, onClose }: Props) {
-  const [currency, setCurrency] = useState<"USD" | "INR">("INR");
+  const currency = "INR" as const;
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
   const [customAmount, setCustomAmount] = useState("");
   const createOrder = useCreateOrder();
@@ -33,10 +30,9 @@ export function AddCreditsModal({ open, onClose }: Props) {
 
   if (!open) return null;
 
-  const options =
-    currency === "USD" ? CREDIT_TOPUP_OPTIONS_USD : CREDIT_TOPUP_OPTIONS_INR;
+  const options = CREDIT_TOPUP_OPTIONS_INR;
   const amount = selectedAmount ?? (customAmount ? parseFloat(customAmount) : 0);
-  const isValid = amount >= 5 && amount <= 10000;
+  const isValid = amount >= 100 && amount <= 100000;
   const isPending = createOrder.isPending || verifyPayment.isPending;
 
   const loadRazorpayScript = (): Promise<boolean> => {
@@ -71,7 +67,7 @@ export function AddCreditsModal({ open, onClose }: Props) {
             amount: data.amount,
             currency: data.currency,
             name: "Wollnut Labs",
-            description: `Add $${amount} credits`,
+            description: `Add ₹${amount} credits`,
             order_id: data.orderId,
             prefill: data.prefill,
             theme: {
@@ -86,7 +82,7 @@ export function AddCreditsModal({ open, onClose }: Props) {
               verifyPayment.mutate(response, {
                 onSuccess: (result) => {
                   toast.success(
-                    `$${result.amount.toFixed(2)} credits added successfully!`
+                    `₹${result.amount.toFixed(2)} credits added successfully!`
                   );
                   onClose();
                 },
@@ -127,28 +123,7 @@ export function AddCreditsModal({ open, onClose }: Props) {
           </button>
         </div>
 
-        {/* Currency toggle */}
-        <div className="mt-4 flex gap-2">
-          {(["INR", "USD"] as const).map((c) => (
-            <button
-              key={c}
-              onClick={() => {
-                setCurrency(c);
-                setSelectedAmount(null);
-                setCustomAmount("");
-              }}
-              className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
-                currency === c
-                  ? "bg-brand-600 text-white"
-                  : "bg-surface-800 text-surface-400 hover:text-white"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-
-        {/* Preset amounts */}
+        {/* Preset amounts (INR, ex-GST; +18% GST at checkout) */}
         <div className="mt-4 grid grid-cols-3 gap-2">
           {options.map((opt) => (
             <button
@@ -180,7 +155,7 @@ export function AddCreditsModal({ open, onClose }: Props) {
           </label>
           <div className="mt-1 flex items-center gap-2">
             <span className="text-sm text-surface-400">
-              {currency === "USD" ? "$" : "\u20B9"}
+              {"\u20B9"}
             </span>
             <input
               type="number"
@@ -209,12 +184,12 @@ export function AddCreditsModal({ open, onClose }: Props) {
               Processing...
             </>
           ) : (
-            `Pay ${currency === "USD" ? "$" : "\u20B9"}${amount || 0}`
+            `Pay \u20B9${amount ? (amount * 1.18).toFixed(2) : "0.00"} incl. GST`
           )}
         </button>
 
         <p className="mt-3 text-center text-[10px] text-surface-500">
-          Secured by Razorpay. Supports UPI, cards, and net banking.
+          Credits are ex-GST; 18% GST is added at checkout. Secured by Razorpay. Supports UPI, cards, and net banking.
         </p>
       </div>
     </div>

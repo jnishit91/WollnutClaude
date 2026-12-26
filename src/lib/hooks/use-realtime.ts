@@ -118,7 +118,7 @@ export function useRealtimeEvents(options: RealtimeOptions = {}) {
 
         if (showToasts) {
           toast.success(
-            `Credits added: +$${Number(payload.change).toFixed(2)}`
+            `Credits added: +₹${Number(payload.change).toFixed(2)}`
           );
         }
       } catch {
@@ -136,7 +136,7 @@ export function useRealtimeEvents(options: RealtimeOptions = {}) {
         const payload = JSON.parse(event.data);
         if (showToasts) {
           toast.warning(
-            `Low balance: $${Number(payload.balance).toFixed(2)} remaining`,
+            `Low balance: ₹${Number(payload.balance).toFixed(2)} remaining`,
             { duration: 8000 }
           );
         }

@@ -74,19 +74,10 @@ export interface InvoiceBreakdown {
 /** Razorpay checkout options for credit top-up */
 export interface CreditTopUpOption {
   amount: number;
-  currency: "USD" | "INR";
+  currency: "INR";
   label: string;
   popular?: boolean;
 }
-
-export const CREDIT_TOPUP_OPTIONS_USD: CreditTopUpOption[] = [
-  { amount: 10, currency: "USD", label: "$10" },
-  { amount: 25, currency: "USD", label: "$25" },
-  { amount: 50, currency: "USD", label: "$50", popular: true },
-  { amount: 100, currency: "USD", label: "$100" },
-  { amount: 250, currency: "USD", label: "$250" },
-  { amount: 500, currency: "USD", label: "$500" },
-];
 
 export const CREDIT_TOPUP_OPTIONS_INR: CreditTopUpOption[] = [
   { amount: 500, currency: "INR", label: "₹500" },

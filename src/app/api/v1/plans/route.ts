@@ -23,6 +23,8 @@ export const GET = withErrorHandler(async () => {
       available: true,
       availableCount: true,
       category: true,
+      tier: true,
+      currency: true,
     },
   });
 

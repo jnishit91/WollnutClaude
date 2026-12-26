@@ -67,7 +67,7 @@ function GPUStep({
             )}
             <div className="mt-3 flex items-baseline gap-1">
               <span className="text-xl font-bold text-white">
-                ${plan.wollnutPricePerHour.toFixed(2)}
+                ₹${plan.wollnutPricePerHour.toFixed(2)}
               </span>
               <span className="text-xs text-surface-500">/hr</span>
             </div>
@@ -383,7 +383,7 @@ function ReviewStep({
             <div className="flex justify-between">
               <span className="text-surface-400">Per hour</span>
               <span className="font-medium text-white">
-                ${plan.wollnutPricePerHour.toFixed(2)}
+                ₹${plan.wollnutPricePerHour.toFixed(2)}
               </span>
             </div>
             <div className="flex justify-between">
@@ -393,14 +393,14 @@ function ReviewStep({
             <div className="flex justify-between">
               <span className="text-surface-400">Projected monthly</span>
               <span className="text-surface-300">
-                ${monthlyCost.toFixed(2)}
+                ₹${monthlyCost.toFixed(2)}
               </span>
             </div>
             <hr className="border-surface-800" />
             <div className="flex justify-between">
               <span className="text-surface-400">Your balance</span>
               <span className="font-medium text-accent-green">
-                ${creditsBalance.toFixed(2)}
+                ₹${creditsBalance.toFixed(2)}
               </span>
             </div>
             <div className="flex justify-between">

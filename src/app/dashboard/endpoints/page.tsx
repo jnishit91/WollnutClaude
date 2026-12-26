@@ -14,42 +14,9 @@ import {
   Circle,
 } from "lucide-react";
 
-// Mock data — in production, this would come from the API
-const MOCK_ENDPOINTS = [
-  {
-    id: "ep_1",
-    name: "llama-3-70b-prod",
-    model: "meta-llama/Llama-3.1-70B",
-    status: "running",
-    replicas: 2,
-    requestsToday: 12_450,
-    avgLatency: 142,
-    costToday: 1_280,
-    createdAt: "2026-03-15",
-  },
-  {
-    id: "ep_2",
-    name: "whisper-transcription",
-    model: "openai/whisper-large-v3",
-    status: "running",
-    replicas: 1,
-    requestsToday: 3_200,
-    avgLatency: 890,
-    costToday: 420,
-    createdAt: "2026-03-20",
-  },
-  {
-    id: "ep_3",
-    name: "deepseek-r1-staging",
-    model: "deepseek-ai/DeepSeek-R1-8B",
-    status: "scaling",
-    replicas: 1,
-    requestsToday: 890,
-    avgLatency: 95,
-    costToday: 180,
-    createdAt: "2026-03-25",
-  },
-];
+// Endpoints are not live yet — honest empty state, no invented metrics.
+type EndpointRow = { id: string; name: string; model: string; status: string; replicas: number; requestsToday: number; avgLatency: number; costToday: number };
+const ENDPOINTS: EndpointRow[] = [];
 
 const statusStyles: Record<string, { dot: string; label: string; bg: string }> = {
   running: { dot: "bg-green-400", label: "Running", bg: "bg-green-500/10 text-green-400" },
@@ -59,7 +26,7 @@ const statusStyles: Record<string, { dot: string; label: string; bg: string }> =
 };
 
 export default function EndpointsDashboardPage() {
-  const [endpoints] = useState(MOCK_ENDPOINTS);
+  const [endpoints] = useState(ENDPOINTS);
 
   return (
     <div className="space-y-6">
@@ -68,14 +35,14 @@ export default function EndpointsDashboardPage() {
         <div>
           <h1 className="text-2xl font-bold text-white">Endpoints</h1>
           <p className="mt-1 text-sm text-gray-400">
-            Deploy and manage AI model API endpoints.
+            Model API endpoints are coming soon. Join the waitlist and we will notify you at launch.
           </p>
         </div>
         <Link
-          href="/dashboard/models"
+          href="/contact"
           className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
         >
-          <Plus className="h-4 w-4" /> Deploy Model
+          <Plus className="h-4 w-4" /> Join Waitlist
         </Link>
       </div>
 
@@ -84,7 +51,7 @@ export default function EndpointsDashboardPage() {
         {[
           { label: "Active Endpoints", value: endpoints.filter((e) => e.status === "running").length.toString(), icon: Rocket },
           { label: "Total Requests Today", value: endpoints.reduce((sum, e) => sum + e.requestsToday, 0).toLocaleString(), icon: Activity },
-          { label: "Avg Latency", value: `${Math.round(endpoints.reduce((sum, e) => sum + e.avgLatency, 0) / endpoints.length)}ms`, icon: Clock },
+          { label: "Avg Latency", value: endpoints.length ? `${Math.round(endpoints.reduce((sum, e) => sum + e.avgLatency, 0) / endpoints.length)}ms` : "—", icon: Clock },
           { label: "Cost Today", value: `₹${endpoints.reduce((sum, e) => sum + e.costToday, 0).toLocaleString()}`, icon: Zap },
         ].map((stat) => (
           <div
@@ -164,27 +131,27 @@ export default function EndpointsDashboardPage() {
       ) : (
         <div className="rounded-xl border border-white/10 bg-white/5 py-16 text-center">
           <Rocket className="mx-auto h-12 w-12 text-gray-700" />
-          <h3 className="mt-4 text-lg font-medium text-white">No endpoints yet</h3>
+          <h3 className="mt-4 text-lg font-medium text-white">Endpoints coming soon</h3>
           <p className="mt-1 text-sm text-gray-500">
-            Deploy your first AI model as a production API endpoint.
+            Per-token model APIs are in development and not yet available to purchase. GPU instances are the current product.
           </p>
           <Link
-            href="/dashboard/models"
+            href="/contact"
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
           >
-            <Plus className="h-4 w-4" /> Deploy a Model
+            <Plus className="h-4 w-4" /> Join the Waitlist
           </Link>
         </div>
       )}
 
       {/* API Info */}
       <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-        <h3 className="font-semibold text-white">API Base URL</h3>
+        <h3 className="font-semibold text-white">API Base URL — Coming Soon</h3>
         <p className="mt-1 text-sm text-gray-400">
-          All endpoints are OpenAI-compatible. Use any OpenAI SDK — just change the base URL.
+          At launch, endpoints will be OpenAI-compatible. No endpoint API is live today.
         </p>
         <div className="mt-3 flex items-center gap-3 rounded-lg border border-white/10 bg-gray-950 px-4 py-2.5">
-          <code className="flex-1 text-sm text-indigo-400">https://api.wollnut.ai/v1</code>
+          <code className="flex-1 text-sm text-indigo-400">Not yet live</code>
           <Link
             href="/developers"
             className="flex items-center gap-1 text-xs font-medium text-gray-400 hover:text-white"

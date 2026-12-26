@@ -66,7 +66,7 @@ export default function AdminRevenuePage() {
             </div>
           </div>
           <p className="mt-2 text-3xl font-bold text-white">
-            ${data.totalRevenue.toFixed(2)}
+            ₹${data.totalRevenue.toFixed(2)}
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default function AdminRevenuePage() {
             </div>
           </div>
           <p className="mt-2 text-3xl font-bold text-white">
-            ${data.monthRevenue.toFixed(2)}
+            ₹${data.monthRevenue.toFixed(2)}
           </p>
           <p className={`mt-1 text-xs ${isPositiveGrowth ? "text-accent-green" : "text-accent-red"}`}>
             {isPositiveGrowth ? "+" : ""}
@@ -102,7 +102,7 @@ export default function AdminRevenuePage() {
             </div>
           </div>
           <p className="mt-2 text-3xl font-bold text-white">
-            ${data.lastMonthRevenue.toFixed(2)}
+            ₹${data.lastMonthRevenue.toFixed(2)}
           </p>
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function AdminRevenuePage() {
                 tick={{ fill: "#868e96", fontSize: 10 }}
                 tickLine={false}
                 axisLine={false}
-                tickFormatter={(v: number) => `$${v}`}
+                tickFormatter={(v: number) => `₹${v}`}
               />
               <Tooltip
                 contentStyle={{
@@ -148,7 +148,7 @@ export default function AdminRevenuePage() {
                     day: "numeric",
                   })
                 }
-                formatter={(value: number) => [`$${value.toFixed(2)}`, "Revenue"]}
+                formatter={(value: number) => [`₹${value.toFixed(2)}`, "Revenue"]}
               />
               <Bar dataKey="amount" fill="#22c55e" radius={[4, 4, 0, 0]} />
             </BarChart>
@@ -185,7 +185,7 @@ export default function AdminRevenuePage() {
                       <p className="text-xs text-surface-500">{user.email}</p>
                     </td>
                     <td className="py-3 text-right font-mono text-accent-green">
-                      ${user.creditsBalance.toFixed(2)}
+                      ₹${user.creditsBalance.toFixed(2)}
                     </td>
                     <td className="py-3 text-right text-surface-300">
                       {user.instanceCount}

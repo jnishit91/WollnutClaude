@@ -20,6 +20,7 @@ export const GET = withErrorHandler(async () => {
 
   return apiSuccess({
     balance: Number(dbUser.creditsBalance),
+    currency: "INR",
     autoRecharge: dbUser.autoRecharge,
     autoRechargeAmount: dbUser.autoRechargeAmt ? Number(dbUser.autoRechargeAmt) : null,
     autoRechargeThreshold: dbUser.autoRechargeAt ? Number(dbUser.autoRechargeAt) : null,

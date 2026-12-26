@@ -120,7 +120,7 @@ export class InsufficientCreditsError extends AppError {
 
   constructor(required: number, available: number) {
     super(
-      `Insufficient credits. Required: $${required.toFixed(4)}, Available: $${available.toFixed(4)}`,
+      `Insufficient credits. Required: ₹${required.toFixed(4)}, Available: ₹${available.toFixed(4)}`,
       402,
       "INSUFFICIENT_CREDITS"
     );
